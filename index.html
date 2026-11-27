@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepper Store 🎀 — ร้านแอปพรีเมียมพาสเทล</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Rounded Thai typography and soft pastel marble & bubble theme tokens */
+        * {
+            font-family: 'Mali', 'Prompt', sans-serif;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background-color: #fff2f7;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Soft pastel pink marble + bubble backdrop */
+        .pastel-marble-backdrop {
+            background-color: #fff2f7;
+            background-image:
+                radial-gradient(ellipse at 14% 12%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 40%),
+                radial-gradient(ellipse at 86% 20%, rgba(251, 207, 232, 0.62) 0%, rgba(251, 207, 232, 0) 46%),
+                radial-gradient(ellipse at 25% 78%, rgba(249, 168, 212, 0.44) 0%, rgba(249, 168, 212, 0) 48%),
+                linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 234, 243, 0.35) 38%, rgba(255, 255, 255, 0.8) 54%, rgba(252, 224, 237, 0.45) 75%, rgba(255, 246, 250, 0.9) 100%),
+                linear-gradient(160deg, #fff6f9 0%, #ffe6f0 52%, #fff3f8 100%);
+        }
+
+        /* Ambient drifting pastel bubbles in background */
+        #ambientBubbleLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        @keyframes ambientBubbleDrift {
+            0% {
+                transform: translate3d(0, 14vh, 0) scale(0.92) rotate(-2deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.76;
+            }
+            50% {
+                transform: translate3d(20px, -48vh, 0) scale(1.06) rotate(3deg);
+                opacity: 0.66;
+            }
+            85% {
+                opacity: 0.74;
+            }
+            100% {
+                transform: translate3d(-18px, -112vh, 0) scale(0.95) rotate(-2deg);
+                opacity: 0;
+            }
+        }
+
+        .ambient-bubble {
+            position: absolute;
+            bottom: -90px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.96), rgba(249, 168, 212, 0.34) 62%, rgba(244, 114, 182, 0.18) 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.88), 0 8px 20px rgba(244, 114, 182, 0.18);
+            animation-name: ambientBubbleDrift;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(251, 207, 232, 0.95);
+        }
+
+        /* Gentle noticeable sway/float motion across bubbles, cards, and buttons */
+        @keyframes bubbleSway {
+            0%, 100% {
+                transform: translateY(0px) translateX(-2.5px) rotate(-0.7deg) scale(1);
+            }
+            50% {
+                transform: translateY(-4.5px) translateX(2.5px) rotate(0.7deg) scale(1.012);
+            }
+        }
+
+        .bubble-float {
+            animation: bubbleSway 5.2s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .soft-motion-card {
+            animation: bubbleSway 6.0s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .soft-motion-btn {
+            animation: bubbleSway 4.6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% {
+                opacity: 0.55;
+                transform: scale(0.95) rotate(-4deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1) rotate(4deg);
+            }
+        }
+
+        .sparkle-twinkle {
+            animation: sparkleTwinkle 4.4s ease-in-out infinite;
+        }
+
+        /* Tap / click delicate faint pastel rings + cute light sparkles */
+        @keyframes tapRingExpand {
+            0% {
+                transform: translate(-50%, -50%) scale(0.35);
+                opacity: 0.52;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2.15);
+                opacity: 0;
+            }
+        }
+
+        @keyframes tapSparkleFly {
+            0% {
+                transform: translate(-50%, -50%) scale(0.65) rotate(0deg);
+                opacity: 0.85;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -18px))) scale(1.05) rotate(120deg);
+                opacity: 0;
+            }
+        }
+
+        .tap-pastel-ring {
+            position: fixed;
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(244, 114, 182, 0.42);
+            background: radial-gradient(circle, rgba(251, 207, 232, 0.24) 0%, rgba(255, 255, 255, 0.06) 62%, rgba(255, 255, 255, 0) 82%);
+            pointer-events: none;
+            z-index: 9998;
+            animation: tapRingExpand 0.65s ease-out forwards;
+        }
+
+        .tap-pastel-sparkle {
+            position: fixed;
+            font-size: 11px;
+            color: #f472b6;
+            pointer-events: none;
+            user-select: none;
+            z-index: 9999;
+            opacity: 0.82;
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+            animation: tapSparkleFly 0.72s ease-out forwards;
+        }
+
+        @keyframes tapItemPop {
+            0% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(0.98);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .tap-item-pop {
+            animation: tapItemPop 0.24s ease-out;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff1f6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f9a8d4;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="pastel-marble-backdrop text-slate-800 antialiased selection:bg-pink-200 selection:text-pink-900">
+    <!-- Background Audio Player -->
+    <audio id="bgMusicPlayer" preload="auto"></audio>
+
+    <!-- Drifting Pastel Bubble Backdrop Layer -->
+    <div id="ambientBubbleLayer" aria-hidden="true"></div>
+
+    <!-- MAIN STOREFRONT VIEW -->
+    <div id="storefrontView" class="relative z-10 min-h-screen pb-28">
+        <!-- Top Header Bar (No shop title text on top-left corner) -->
+        <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-pink-100">
+            <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+                <button
+                    type="button"
+                    onclick="switchMainTab('account')"
+                    aria-label="บัญชีสมาชิก"
+                    class="soft-motion-btn w-11 h-11 rounded-2xl bg-pink-50 hover:bg-pink-100 border border-pink-200 flex items-center justify-center text-xl shadow-2xs transition cursor-pointer shrink-0"
+                >
+                    <span id="topLeftBowIcon">🎀</span>
+                </button>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <div id="headerMemberPill"></div>
+                    <button
+                        type="button"
+                        onclick="openQuickSparkleModal()"
+                        aria-label="แต้มสะสมและสมาชิก"
+                        class="soft-motion-btn w-10 h-10 rounded-full bg-pink-50 hover:bg-pink-100 text-amber-500 border border-pink-200 flex items-center justify-center transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-wand-sparkles text-sm"></i>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="openPinModal()"
+                        aria-label="เปิดระบบหลังบ้าน"
+                        title="ระบบหลังบ้าน"
+                        class="soft-motion-btn w-10 h-10 rounded-full bg-pink-500 hover:bg-pink-600 text-white shadow-sm flex items-center justify-center transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-gear text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+            <!-- Shop Profile Card (Shown ONLY on Tab 1: 'สินค้า') -->
+            <section id="shopProfileCard" class="soft-motion-card glass-card rounded-3xl overflow-hidden shadow-sm">
+                <div id="coverBannerBox" class="hidden h-24 w-full bg-gradient-to-r from-pink-200 via-rose-100 to-pink-200 overflow-hidden">
+                    <img id="coverBannerImg" src="" alt="ปกหลังร้าน" class="w-full h-full object-cover">
+                </div>
+
+                <div class="p-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-100 border border-pink-200 flex items-center justify-center text-2xl overflow-hidden shrink-0">
+                            <span id="profileBowFallback">🎀</span>
+                            <img id="profileAvatarImg" src="" alt="โปรไฟล์ร้าน" class="hidden w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0">
+                            <h1 id="profileShopName" class="font-bold text-base sm:text-lg text-slate-800 truncate">
+                                Pepper Store 🎀
+                            </h1>
+                            <p class="text-xs text-emerald-600 font-semibold flex items-center gap-1.5 mt-0.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                                <span id="profileStatusText">พร้อมให้บริการ 24 ชม.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="profileRightBadge" class="shrink-0"></div>
+                </div>
+
+                <div id="profileExtraBar" class="px-4 pb-3.5 pt-2.5 border-t border-pink-100/80 space-y-2.5">
+                    <p id="profileShopBio" class="text-xs text-slate-500 line-clamp-1">
+                        ร้านแอปพรีเมียมพาสเทล ส่งไว เติมเงินเข้าเว็บ สะสมแต้ม & ราคาตัวแทน
+                    </p>
+                    <div id="contactButtonsRow" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+            </section>
+
+            <!-- Customer Account Header Card (Shown on Tabs Other Than 'สินค้า') -->
+            <section id="customerAccountHeaderCard" class="hidden soft-motion-card glass-card rounded-3xl p-4 shadow-sm"></section>
+
+            <!-- TAB 1: PRODUCTS (สินค้า) -->
+            <section id="tab-products" class="space-y-4">
+                <div id="categoryTabsBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+                <div id="productsGrid" class="grid grid-cols-2 gap-3.5"></div>
+            </section>
+
+            <!-- TAB 2: PURCHASE HISTORY (ประวัติการซื้อ) -->
+            <section id="tab-history" class="hidden space-y-4">
+                <div class="soft-motion-card glass-card rounded-3xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h2 class="text-sm sm:text-base font-bold text-slate-800">
+                            <i class="fa-solid fa-clock-rotate-left text-pink-500 mr-1.5"></i>
+                            ประวัติการซื้อ
+                        </h2>
+                        <span id="historyCountBadge" class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold">0 รายการ</span>
+                    </div>
+                    <div id="purchaseHistoryList" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- TAB 3: REWARDS / POINTS REDEMPTION (แลกแต้ม) -->
+            <section id="tab-rewards" class="hidden space-y-4">
+                <div class="soft-motion-card glass-card rounded-3xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs text-slate-500">แต้มสะสมของคุณ</p>
+                        <p class="text-xl font-bold text-pink-600">
+                            <span id="rewardsPointsDisplay">0</span> <span class="text-xs font-medium text-slate-600">แต้ม</span>
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-pink-700 bg-pink-50 px-3 py-1.5 rounded-2xl border border-pink-200 font-semibold">
+                        แลกได้เมื่อแต้มครบเท่านั้น
+                    </span>
+                </div>
+
+                <div id="rewardsGrid" class="grid grid-cols-2 gap-3.5"></div>
+
+                <div class="soft-motion-card glass-card rounded-3xl p-4">
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 mb-2.5">ประวัติการแลกของรางวัล</h3>
+                    <div id="redemptionHistoryList" class="space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- TAB 4: CODE INBOX (รับรหัส - Clean inbox with separate Email & Password copy buttons, no red dot) -->
+            <section id="tab-codes" class="hidden space-y-4">
+                <div class="soft-motion-card glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-sm sm:text-base font-bold text-slate-800">
+                            <i class="fa-solid fa-key text-pink-500 mr-1.5"></i>
+                            รับรหัสจากแอดมิน
+                        </h2>
+                        <span id="codesCountBadge" class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold">0 รายการ</span>
+                    </div>
+                    <div id="codesInboxList" class="space-y-3"></div>
+                </div>
+            </section>
+
+            <!-- TAB 5: ACCOUNT (บัญชี) -->
+            <section id="tab-account" class="hidden space-y-4">
+                <div id="accountTabContent"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FLOATING MUSIC BUBBLE PILL (Bottom-Right) -->
+    <button
+        type="button"
+        id="floatingMusicBubble"
+        onclick="toggleMusicPlayback()"
+        class="bubble-float fixed bottom-20 right-4 z-30 px-4 py-2.5 rounded-3xl bg-white/95 hover:bg-pink-50 border-2 border-pink-200 shadow-lg flex items-center gap-2.5 transition cursor-pointer"
+    >
+        <span id="musicBubbleSpeaker" class="text-lg">🔊</span>
+        <div class="text-left leading-tight">
+            <p id="musicBubbleTitle" class="text-xs font-bold text-slate-800">เพลง: กำลังเล่น</p>
+            <p id="musicBubbleSub" class="text-[11px] font-semibold text-rose-500">แตะเพื่อปิด 🎵</p>
+        </div>
+    </button>
+
+    <!-- 5-TAB BOTTOM NAVIGATION BAR (Clean "รับรหัส" tab without red badge) -->
+    <nav id="bottomNavBar" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-pink-100 shadow-lg">
+        <div class="max-w-2xl mx-auto grid grid-cols-5 px-1 py-1.5">
+            <button type="button" data-nav="products" onclick="switchMainTab('products')" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-pink-600 bg-pink-50 transition cursor-pointer">
+                <i class="fa-solid fa-store text-sm mb-0.5"></i>
+                <span>สินค้า</span>
+            </button>
+            <button type="button" data-nav="history" onclick="switchMainTab('history')" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-semibold text-slate-500 hover:text-pink-600 transition cursor-pointer">
+                <i class="fa-solid fa-receipt text-sm mb-0.5"></i>
+                <span>ประวัติการซื้อ</span>
+            </button>
+            <button type="button" data-nav="rewards" onclick="switchMainTab('rewards')" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-semibold text-slate-500 hover:text-pink-600 transition cursor-pointer">
+                <i class="fa-solid fa-gift text-sm mb-0.5"></i>
+                <span>แลกแต้ม</span>
+            </button>
+            <button type="button" data-nav="codes" onclick="switchMainTab('codes')" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-semibold text-slate-500 hover:text-pink-600 transition cursor-pointer">
+                <i class="fa-solid fa-key text-sm mb-0.5"></i>
+                <span>รับรหัส</span>
+            </button>
+            <button type="button" data-nav="account" onclick="switchMainTab('account')" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-semibold text-slate-500 hover:text-pink-600 transition cursor-pointer">
+                <i class="fa-solid fa-user text-sm mb-0.5"></i>
+                <span>บัญชี</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- FULL-SCREEN ADMIN PANEL -->
+    <div id="adminPanelView" class="hidden fixed inset-0 z-40 pastel-marble-backdrop overflow-y-auto pb-16">
+        <div class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-pink-100">
+            <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <div>
+                        <h2 class="font-bold text-sm sm:text-base text-slate-800">ระบบหลังบ้านแอดมิน</h2>
+                        <p class="text-[11px] text-slate-500">จัดการออเดอร์ ส่งรหัส สินค้า & ราคาตัวแทน เติมเงิน สมาชิก และตกแต่งร้าน</p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    onclick="exitAdminPanel()"
+                    class="soft-motion-btn px-4 py-2 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+                >
+                    <i class="fa-solid fa-store mr-1.5"></i>ดูหน้าร้านค้า
+                </button>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto">
+                <button type="button" data-admintab="orders" onclick="switchAdminTab('orders')" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-bold bg-pink-500 text-white shrink-0 cursor-pointer">
+                    รายการออเดอร์
+                </button>
+                <button type="button" data-admintab="sendcodes" onclick="switchAdminTab('sendcodes')" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 shrink-0 cursor-pointer">
+                    ส่งรหัสเข้าบัญชีลูกค้า
+                </button>
+                <button type="button" data-admintab="products" onclick="switchAdminTab('products')" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 shrink-0 cursor-pointer">
+                    คลังสินค้า
+                </button>
+                <button type="button" data-admintab="topups" onclick="switchAdminTab('topups')" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 shrink-0 cursor-pointer">
+                    อนุมัติเติมเงิน
+                </button>
+                <button type="button" data-admintab="members" onclick="switchAdminTab('members')" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 shrink-0 cursor-pointer">
+                    สมาชิกทั้งหมด
+                </button>
+                <button type="button" data-admintab="design" onclick="switchAdminTab('design')" class="admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 shrink-0 cursor-pointer">
+                    ตกแต่งร้าน
+                </button>
+            </div>
+        </div>
+
+        <div id="adminTabContent" class="max-w-5xl mx-auto px-4 pt-5 space-y-4"></div>
+    </div>
+
+    <!-- MODAL BACKDROP & CARD -->
+    <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="handleBackdropClick(event)">
+        <div id="modalCard" class="glass-card w-full max-w-md max-h-[88vh] overflow-y-auto rounded-3xl p-5 shadow-2xl relative" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- TOAST BANNER -->
+    <div id="toastBanner" class="hidden fixed top-16 inset-x-0 z-[60] flex justify-center px-4 pointer-events-none">
+        <div class="bg-slate-900/90 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+            <i class="fa-solid fa-sparkles text-pink-300"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'pepper_store_pastel_v8';
+        const DEFAULT_PIN = '1234';
+
+        function createDefaultState() {
+            return {
+                adminPin: DEFAULT_PIN,
+                shop: {
+                    name: 'Pepper Store 🎀',
+                    statusText: 'พร้อมให้บริการ 24 ชม.',
+                    bio: 'ร้านแอปพรีเมียมพาสเทล ส่งไว เติมเงินเข้าเว็บ สะสมแต้ม & ราคาตัวแทน',
+                    avatarDataUrl: '',
+                    coverDataUrl: '',
+                    pointsPerOrder: 5,
+                    agentCodes: ['VIP100', 'PEPPERVIP'],
+                    paymentProvider: 'ธนาคารกสิกรไทย / PromptPay',
+                    paymentAccountNo: '098-7-65432-1',
+                    paymentAccountName: 'นางสาว แม่ค้า พรีเมียม',
+                    paymentQrDataUrl: ''
+                },
+                music: {
+                    enabled: true,
+                    autoPlay: true,
+                    loop: true,
+                    volume: 0.35,
+                    url: '',
+                    dataUrl: ''
+                },
+                contacts: [
+                    { id: 'c-1', label: 'LINE', icon: 'fa-brands fa-line', url: 'https://line.me', bgClass: 'bg-emerald-500 text-white' },
+                    { id: 'c-2', label: 'IG', icon: 'fa-brands fa-instagram', url: 'https://instagram.com', bgClass: 'bg-pink-500 text-white' }
+                ],
+                categories: ['ทั้งหมด', 'สตรีมมิ่ง', 'แอปพรีเมียม'],
+                products: [
+                    {
+                        id: 'prod-netflix',
+                        name: 'Netflix 4K',
+                        category: 'สตรีมมิ่ง',
+                        icon: '🎬',
+                        badgeText: 'ขายดี 🔥',
+                        badgeClass: 'bg-rose-100 text-rose-600',
+                        desc: 'จอหารแท้ 4K ภาพคมชัด...',
+                        variants: [
+                            { id: 'v-nf-1', label: '1 เดือน', normalPrice: 119, agentPrice: 89, stock: 35 },
+                            { id: 'v-nf-2', label: '7 วัน', normalPrice: 19, agentPrice: 14, stock: 20 }
+                        ]
+                    },
+                    {
+                        id: 'prod-yt',
+                        name: 'YouTube Premium',
+                        category: 'สตรีมมิ่ง',
+                        icon: '🔴',
+                        badgeText: 'แนะนำ ⭐',
+                        badgeClass: 'bg-amber-100 text-amber-700',
+                        desc: 'ดึงเข้าตระกูล Family เม...',
+                        variants: [
+                            { id: 'v-yt-1', label: '1 เดือน', normalPrice: 39, agentPrice: 29, stock: 35 }
+                        ]
+                    },
+                    {
+                        id: 'prod-spotify',
+                        name: 'Spotify Premium',
+                        category: 'สตรีมมิ่ง',
+                        icon: '🎧',
+                        badgeText: 'ฮิต 🎧',
+                        badgeClass: 'bg-pink-100 text-pink-700',
+                        desc: 'ฟังเพลงแบบไม่มีโฆษณา...',
+                        variants: [
+                            { id: 'v-sp-1', label: '1 เดือน', normalPrice: 35, agentPrice: 25, stock: 15 }
+                        ]
+                    },
+                    {
+                        id: 'prod-canva',
+                        name: 'Canva Pro',
+                        category: 'แอปพรีเมียม',
+                        icon: '🎨',
+                        badgeText: 'ฮิต ✨',
+                        badgeClass: 'bg-fuchsia-100 text-fuchsia-700',
+                        desc: 'แต่งรูป & เทมเพลตครบ...',
+                        variants: [
+                            { id: 'v-cv-1', label: '1 เดือน', normalPrice: 29, agentPrice: 19, stock: 25 }
+                        ]
+                    }
+                ],
+                rewards: [
+                    { id: 'rew-1', title: 'Netflix 4K 7 วัน', appIcon: '🎬', appBg: 'from-rose-100 to-pink-200', pointsCost: 20, desc: 'ดูหนัง & ซีรีส์ 4K' },
+                    { id: 'rew-2', title: 'YouTube Premium', appIcon: '🔴', appBg: 'from-red-100 to-rose-100', pointsCost: 40, desc: 'ดูวิดีโอไร้โฆษณา' },
+                    { id: 'rew-3', title: 'Spotify Premium', appIcon: '🎧', appBg: 'from-pink-100 to-emerald-100', pointsCost: 50, desc: 'ฟังเพลงไม่มีคั่น' },
+                    { id: 'rew-4', title: 'Canva Pro Team', appIcon: '🎨', appBg: 'from-pink-100 to-fuchsia-100', pointsCost: 70, desc: 'ออกแบบสุดคิ้วท์' }
+                ],
+                members: [
+                    {
+                        id: 'mem-demo',
+                        name: 'คุณมินนี่',
+                        lineId: '@minnie_cute',
+                        password: '111',
+                        agentCode: 'VIP100',
+                        balance: 200,
+                        points: 30,
+                        createdAt: new Date().toISOString()
+                    }
+                ],
+                sessionMemberId: null,
+                orders: [],
+                topups: [],
+                redemptions: [],
+                deliveredCodes: []
+            };
+        }
+
+        function loadAppState() {
+            const fallback = createDefaultState();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return fallback;
+
+                return {
+                    ...fallback,
+                    ...parsed,
+                    shop: { ...fallback.shop, ...(parsed.shop || {}) },
+                    music: { ...fallback.music, ...(parsed.music || {}) },
+                    contacts: Array.isArray(parsed.contacts) ? parsed.contacts : fallback.contacts,
+                    categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : fallback.categories,
+                    products: Array.isArray(parsed.products) ? parsed.products : fallback.products,
+                    rewards: Array.isArray(parsed.rewards) ? parsed.rewards : fallback.rewards,
+                    members: Array.isArray(parsed.members) ? parsed.members : fallback.members,
+                    orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+                    topups: Array.isArray(parsed.topups) ? parsed.topups : [],
+                    redemptions: Array.isArray(parsed.redemptions) ? parsed.redemptions : [],
+                    deliveredCodes: Array.isArray(parsed.deliveredCodes) ? parsed.deliveredCodes : []
+                };
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                // Keep in-memory state active even if storage quota is reached
+            }
+        }
+
+        let appState = loadAppState();
+        let activeCategory = appState.categories[0] || 'ทั้งหมด';
+        let activeMainTab = 'products';
+        let activeAdminTab = 'orders';
+        let adminAuthenticated = false;
+        let pendingTopupSlipDataUrl = '';
+        let authModalMode = 'register';
+
+        // Web Audio API gentle pastel chime/music-box loop (auto-starts & unlocks seamlessly)
+        let synthCtx = null;
+        let synthTimer = null;
+        let synthActive = false;
+
+        function startPastelSynthLoop() {
+            if (synthActive) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!synthCtx) synthCtx = new AudioCtx();
+                if (synthCtx.state === 'suspended') {
+                    synthCtx.resume().catch(() => {});
+                }
+
+                // Soft pastel music-box melody progression
+                const melody = [
+                    523.25, 659.25, 783.99, 987.77,
+                    880.00, 783.99, 659.25, 587.33,
+                    659.25, 783.99, 1046.50, 987.77,
+                    783.99, 659.25, 587.33, 523.25
+                ];
+                let step = 0;
+                synthActive = true;
+
+                const playStep = () => {
+                    if (!synthActive || !synthCtx) return;
+                    try {
+                        if (synthCtx.state === 'suspended') {
+                            synthCtx.resume().catch(() => {});
+                        }
+                        const now = synthCtx.currentTime;
+                        const osc = synthCtx.createOscillator();
+                        const gain = synthCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(melody[step % melody.length], now);
+
+                        const vol = Math.min(0.065, Math.max(0.015, (Number(appState.music.volume ?? 0.35)) * 0.11));
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.exponentialRampToValueAtTime(vol, now + 0.035);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
+
+                        osc.connect(gain);
+                        gain.connect(synthCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.55);
+                        step++;
+                    } catch (e) {}
+                };
+
+                playStep();
+                synthTimer = setInterval(playStep, 560);
+                updateMusicBubbleUI(true);
+            } catch (e) {}
+        }
+
+        function stopPastelSynthLoop() {
+            synthActive = false;
+            if (synthTimer) {
+                clearInterval(synthTimer);
+                synthTimer = null;
+            }
+        }
+
+        // Cute soft pastel keystroke/pop sound whenever typing ("เวลาพิมพ์มีเสียง")
+        let lastTypingSoundAt = 0;
+        function playCuteTypingSound() {
+            try {
+                const nowMs = Date.now();
+                if (nowMs - lastTypingSoundAt < 38) return;
+                lastTypingSoundAt = nowMs;
+
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!synthCtx) synthCtx = new AudioCtx();
+                if (synthCtx.state === 'suspended') {
+                    synthCtx.resume().catch(() => {});
+                }
+
+                const now = synthCtx.currentTime;
+                const osc = synthCtx.createOscillator();
+                const gain = synthCtx.createGain();
+                const cuteNotes = [783.99, 880.00, 987.77, 1046.50, 1174.66];
+                const freq = cuteNotes[Math.floor(Math.random() * cuteNotes.length)];
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.22, now + 0.055);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.045, now + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+
+                osc.connect(gain);
+                gain.connect(synthCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } catch (e) {}
+        }
+
+        // Cute soft pastel tap/click bubble chime sound ("เวลากดขอมีเสียงน่ารักๆ")
+        let lastTapSoundAt = 0;
+        function playTapSound() {
+            try {
+                const nowMs = Date.now();
+                if (nowMs - lastTapSoundAt < 45) return;
+                lastTapSoundAt = nowMs;
+
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!synthCtx) synthCtx = new AudioCtx();
+                if (synthCtx.state === 'suspended') {
+                    synthCtx.resume().catch(() => {});
+                }
+
+                const now = synthCtx.currentTime;
+                const chordNotes = [659.25, 783.99, 987.77, 1046.50, 1318.51];
+                const baseFreq = chordNotes[Math.floor(Math.random() * chordNotes.length)];
+
+                const osc = synthCtx.createOscillator();
+                const gain = synthCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(baseFreq * 0.92, now);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.18, now + 0.09);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.055, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+                osc.connect(gain);
+                gain.connect(synthCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } catch (e) {}
+        }
+
+        // Interactive delicate faint pastel rings + cute pastel sparkles at tap/click spot
+        function spawnTapEffect(x, y, targetEl) {
+            try {
+                if (typeof x !== 'number' || typeof y !== 'number') return;
+
+                const ring = document.createElement('span');
+                ring.className = 'tap-pastel-ring';
+                ring.style.left = x + 'px';
+                ring.style.top = y + 'px';
+                document.body.appendChild(ring);
+                setTimeout(() => ring.remove(), 680);
+
+                const sparkleGlyphs = ['✦', '✿', '˚', '✧', '•', '✦'];
+                const softPinkColors = ['#f472b6', '#f9a8d4', '#fb7185', '#fbcfe8'];
+                const count = 6;
+
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+                    const dist = 16 + Math.random() * 18;
+                    const dx = Math.cos(angle) * dist;
+                    const dy = Math.sin(angle) * dist - 5;
+
+                    const sparkle = document.createElement('span');
+                    sparkle.className = 'tap-pastel-sparkle';
+                    sparkle.textContent = sparkleGlyphs[(i + Math.floor(Math.random() * sparkleGlyphs.length)) % sparkleGlyphs.length];
+                    sparkle.style.left = x + 'px';
+                    sparkle.style.top = y + 'px';
+                    sparkle.style.color = softPinkColors[i % softPinkColors.length];
+                    sparkle.style.fontSize = (8 + (i % 3) * 2) + 'px';
+                    sparkle.style.setProperty('--dx', dx.toFixed(1) + 'px');
+                    sparkle.style.setProperty('--dy', dy.toFixed(1) + 'px');
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 750);
+                }
+
+                const interactiveCardOrBtn = targetEl && targetEl.closest
+                    ? targetEl.closest('button, a, .bubble-float, .soft-motion-card, .soft-motion-btn')
+                    : null;
+                if (interactiveCardOrBtn) {
+                    interactiveCardOrBtn.classList.remove('tap-item-pop');
+                    void interactiveCardOrBtn.offsetWidth;
+                    interactiveCardOrBtn.classList.add('tap-item-pop');
+                    setTimeout(() => {
+                        interactiveCardOrBtn.classList.remove('tap-item-pop');
+                    }, 260);
+                }
+            } catch (e) {}
+        }
+
+        function showToast(message) {
+            try {
+                const banner = document.getElementById('toastBanner');
+                const textEl = document.getElementById('toastMessage');
+                if (!banner || !textEl) return;
+                textEl.textContent = message;
+                banner.classList.remove('hidden');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    banner.classList.add('hidden');
+                }, 3000);
+            } catch (e) {}
+        }
+
+        function formatBath(amount) {
+            const num = Number(amount) || 0;
+            return '฿' + num.toLocaleString('th-TH');
+        }
+
+        function formatDateThai(isoString) {
+            try {
+                const d = new Date(isoString);
+                if (Number.isNaN(d.getTime())) return '';
+                return d.toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function getCurrentMember() {
+            if (!appState || !appState.sessionMemberId) return null;
+            return (appState.members || []).find((m) => m.id === appState.sessionMemberId) || null;
+        }
+
+        function isMemberAgent(member) {
+            if (!member || !member.agentCode) return false;
+            const code = String(member.agentCode).trim().toUpperCase();
+            if (!code) return false;
+            const validCodes = (appState.shop.agentCodes || []).map((c) => String(c).trim().toUpperCase());
+            return validCodes.includes(code);
+        }
+
+        function getVariantPrice(variant, member) {
+            const normal = Math.max(0, Number(variant.normalPrice) || 0);
+            const agent = variant.agentPrice !== undefined && variant.agentPrice !== ''
+                ? Math.max(0, Number(variant.agentPrice) || 0)
+                : normal;
+            return isMemberAgent(member) ? agent : normal;
+        }
+
+        // =========================================================================
+        // AMBIENT PASTEL BUBBLE BACKGROUND
+        // =========================================================================
+        function initAmbientBubbles() {
+            const layer = document.getElementById('ambientBubbleLayer');
+            if (!layer) return;
+            layer.innerHTML = '';
+
+            const bubbleSpecs = [
+                { left: '6%', size: 42, dur: 22, delay: -2 },
+                { left: '18%', size: 24, dur: 19, delay: -7 },
+                { left: '32%', size: 56, dur: 25, delay: -4 },
+                { left: '47%', size: 28, dur: 20, delay: -9 },
+                { left: '63%', size: 48, dur: 23, delay: -5 },
+                { left: '78%', size: 32, dur: 21, delay: -11 },
+                { left: '90%', size: 44, dur: 24, delay: -3 },
+                { left: '54%', size: 20, dur: 18, delay: -6 }
+            ];
+
+            bubbleSpecs.forEach((b) => {
+                const bubble = document.createElement('span');
+                bubble.className = 'ambient-bubble';
+                bubble.style.left = b.left;
+                bubble.style.width = b.size + 'px';
+                bubble.style.height = b.size + 'px';
+                bubble.style.animationDuration = b.dur + 's';
+                bubble.style.animationDelay = b.delay + 's';
+                layer.appendChild(bubble);
+            });
+        }
+
+        // =========================================================================
+        // BACKGROUND MUSIC SYSTEM (AUTO-PLAY ON ENTRY + FLOATING BUBBLE PILL)
+        // =========================================================================
+        function updateMusicBubbleUI(isPlaying) {
+            const speaker = document.getElementById('musicBubbleSpeaker');
+            const title = document.getElementById('musicBubbleTitle');
+            const sub = document.getElementById('musicBubbleSub');
+            if (!speaker || !title || !sub) return;
+
+            if (isPlaying) {
+                speaker.textContent = '🔊';
+                title.textContent = 'เพลง: กำลังเล่น';
+                sub.textContent = 'แตะเพื่อปิด 🎵';
+            } else {
+                speaker.textContent = '🔇';
+                title.textContent = 'เพลง: ปิด';
+                sub.textContent = 'แตะเพื่อเปิด ♫';
+            }
+        }
+
+        function syncAudioPlayer(attemptPlay = true) {
+            const audio = document.getElementById('bgMusicPlayer');
+            if (!audio) return;
+
+            const src = appState.music.dataUrl || appState.music.url || '';
+            audio.loop = Boolean(appState.music.loop);
+            audio.volume = Math.min(1, Math.max(0, Number(appState.music.volume ?? 0.35)));
+
+            if (!appState.music.enabled) {
+                audio.pause();
+                stopPastelSynthLoop();
+                updateMusicBubbleUI(false);
+                return;
+            }
+
+            if (src && audio.src !== src) {
+                audio.src = src;
+            }
+
+            if (attemptPlay) {
+                if (src) {
+                    const promise = audio.play();
+                    if (promise && typeof promise.then === 'function') {
+                        promise
+                            .then(() => {
+                                stopPastelSynthLoop();
+                                updateMusicBubbleUI(true);
+                            })
+                            .catch(() => {
+                                startPastelSynthLoop();
+                            });
+                    }
+                } else {
+                    startPastelSynthLoop();
+                }
+            } else {
+                updateMusicBubbleUI(!audio.paused || synthActive);
+            }
+        }
+
+        function toggleMusicPlayback() {
+            const audio = document.getElementById('bgMusicPlayer');
+            if (!audio) return;
+
+            const isCurrentlyPlaying = !audio.paused || synthActive;
+            if (isCurrentlyPlaying) {
+                audio.pause();
+                stopPastelSynthLoop();
+                updateMusicBubbleUI(false);
+                showToast('ปิดเพลงพื้นหลังแล้ว');
+                return;
+            }
+
+            if (!appState.music.enabled) {
+                appState.music.enabled = true;
+                saveAppState();
+            }
+
+            const src = appState.music.dataUrl || appState.music.url || '';
+            if (src) {
+                if (audio.src !== src) audio.src = src;
+                audio.volume = Math.min(1, Math.max(0, Number(appState.music.volume ?? 0.35)));
+                audio.play().then(() => {
+                    stopPastelSynthLoop();
+                    updateMusicBubbleUI(true);
+                    showToast('เปิดเพลงพื้นหลังแล้ว');
+                }).catch(() => {
+                    startPastelSynthLoop();
+                    showToast('เปิดเพลงพื้นหลังแล้ว');
+                });
+            } else {
+                startPastelSynthLoop();
+                showToast('เปิดเพลงพื้นหลังแล้ว');
+            }
+        }
+
+        // =========================================================================
+        // MODAL & TOAST CONTROLS
+        // =========================================================================
+        function openModalHtml(htmlContent) {
+            try {
+                const backdrop = document.getElementById('modalBackdrop');
+                const card = document.getElementById('modalCard');
+                if (!backdrop || !card) return;
+                card.innerHTML = htmlContent;
+                backdrop.classList.remove('hidden');
+            } catch (e) {}
+        }
+
+        function closeModal() {
+            try {
+                const backdrop = document.getElementById('modalBackdrop');
+                const card = document.getElementById('modalCard');
+                if (backdrop) backdrop.classList.add('hidden');
+                if (card) card.innerHTML = '';
+            } catch (e) {}
+        }
+
+        function handleBackdropClick(event) {
+            if (event && event.target && event.target.id === 'modalBackdrop') {
+                closeModal();
+            }
+        }
+
+        function openQuickSparkleModal() {
+            const member = getCurrentMember();
+            if (!member) {
+                openAuthModal('register');
+                return;
+            }
+            const codesCount = (appState.deliveredCodes || []).filter((c) => c.memberId === member.id).length;
+            openModalHtml(`
+                <div class="space-y-3 text-center">
+                    <div class="bubble-float w-14 h-14 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl mx-auto">✨</div>
+                    <h3 class="font-bold text-base text-slate-800">${escapeHtml(member.name)}</h3>
+                    <p class="text-xs text-slate-500">ยอดเงินในเว็บ: <strong class="text-pink-600">${formatBath(member.balance)}</strong> • แต้มสะสม: <strong class="text-rose-600">${Number(member.points) || 0} แต้ม</strong></p>
+                    <div class="flex gap-2 pt-1">
+                        <button type="button" onclick="closeModal(); switchMainTab('codes');" class="flex-1 py-2.5 rounded-2xl bg-pink-50 text-pink-700 text-xs font-bold cursor-pointer">
+                            รับรหัส (${codesCount} รายการ)
+                        </button>
+                        <button type="button" onclick="closeModal(); openTopupModal();" class="flex-1 py-2.5 rounded-2xl bg-pink-500 text-white text-xs font-bold cursor-pointer">เติมเงินเข้าเว็บ</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        // =========================================================================
+        // MEMBER REGISTRATION & LOGIN SYSTEM (SEPARATE MODALS, INSTANT & NON-FREEZING)
+        // =========================================================================
+        function openAuthModal(mode) {
+            authModalMode = mode === 'login' ? 'login' : 'register';
+            renderAuthModalContent();
+        }
+
+        function switchAuthModalMode(mode) {
+            authModalMode = mode === 'login' ? 'login' : 'register';
+            renderAuthModalContent();
+        }
+
+        function renderAuthModalContent() {
+            const isRegister = authModalMode === 'register';
+
+            openModalHtml(`
+                <div class="space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-800">
+                                ${isRegister ? 'สมัครสมาชิก Pepper Store 🎀' : 'เข้าสู่ระบบสมาชิก 🩷'}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                ${isRegister ? 'กรอกข้อมูลเพื่อสะสมแต้มและรับราคาพิเศษ' : 'เข้าสู่ระบบด้วยชื่อหรือ LINE ID และรหัสบัญชี'}
+                            </p>
+                        </div>
+                        <button type="button" onclick="closeModal()" aria-label="ปิดหน้าต่าง" class="w-8 h-8 rounded-full bg-pink-50 text-slate-500 hover:text-pink-600 flex items-center justify-center cursor-pointer shrink-0">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-pink-50 border border-pink-100">
+                        <button
+                            type="button"
+                            onclick="switchAuthModalMode('register')"
+                            class="py-2 rounded-xl text-xs font-bold transition cursor-pointer ${isRegister ? 'bg-pink-500 text-white shadow-2xs' : 'text-pink-700 hover:bg-pink-100'}"
+                        >
+                            สมัครสมาชิก
+                        </button>
+                        <button
+                            type="button"
+                            onclick="switchAuthModalMode('login')"
+                            class="py-2 rounded-xl text-xs font-bold transition cursor-pointer ${!isRegister ? 'bg-pink-500 text-white shadow-2xs' : 'text-pink-700 hover:bg-pink-100'}"
+                        >
+                            เข้าสู่ระบบ
+                        </button>
+                    </div>
+
+                    ${isRegister ? `
+                        <form id="memberRegisterForm" onsubmit="handleMemberRegisterSubmit(event)" class="space-y-3" novalidate>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ</label>
+                                <input id="regMemberName" type="text" placeholder="เช่น น้องพริกหวาน" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 focus:border-pink-400 focus:outline-none text-xs sm:text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">LINE ID</label>
+                                <input id="regMemberLine" type="text" placeholder="เช่น @pepper_user" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 focus:border-pink-400 focus:outline-none text-xs sm:text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">รหัสบัญชี</label>
+                                <input id="regMemberPassword" type="password" placeholder="ตั้งรหัสบัญชีอย่างน้อย 4 ตัวอักษร" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 focus:border-pink-400 focus:outline-none text-xs sm:text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">รหัสตัวแทน (ถ้ามีไม่ต้องกรอก)</label>
+                                <input id="regMemberAgentCode" type="text" placeholder="เว้นว่างได้หากไม่มีรหัสตัวแทน" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 focus:border-pink-400 focus:outline-none text-xs sm:text-sm">
+                            </div>
+
+                            <p id="authFormError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-2xl px-3 py-2"></p>
+
+                            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                                ยืนยันสมัครสมาชิก
+                            </button>
+                        </form>
+                    ` : `
+                        <form id="memberLoginForm" onsubmit="handleMemberLoginSubmit(event)" class="space-y-3" novalidate>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ หรือ LINE ID</label>
+                                <input id="loginMemberIdentifier" type="text" placeholder="กรอกชื่อ หรือ LINE ID" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 focus:border-pink-400 focus:outline-none text-xs sm:text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">รหัสบัญชี</label>
+                                <input id="loginMemberPassword" type="password" placeholder="กรอกรหัสบัญชีของคุณ" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 focus:border-pink-400 focus:outline-none text-xs sm:text-sm">
+                            </div>
+
+                            <p id="authFormError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-2xl px-3 py-2"></p>
+
+                            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                                เข้าสู่ระบบ
+                            </button>
+                        </form>
+                    `}
+                </div>
+            `);
+
+            setTimeout(() => {
+                try {
+                    if (isRegister) {
+                        document.getElementById('regMemberName')?.focus();
+                    } else {
+                        document.getElementById('loginMemberIdentifier')?.focus();
+                    }
+                } catch (e) {}
+            }, 20);
+        }
+
+        function setAuthError(msg) {
+            const errEl = document.getElementById('authFormError');
+            if (errEl) {
+                errEl.textContent = msg;
+                errEl.classList.remove('hidden');
+            }
+            showToast(msg);
+        }
+
+        function handleMemberRegisterSubmit(event) {
+            if (event) event.preventDefault();
+            try {
+                const name = (document.getElementById('regMemberName')?.value || '').trim();
+                const lineId = (document.getElementById('regMemberLine')?.value || '').trim();
+                const password = (document.getElementById('regMemberPassword')?.value || '').trim();
+                const agentCode = (document.getElementById('regMemberAgentCode')?.value || '').trim();
+
+                if (!name) {
+                    setAuthError('กรุณากรอกชื่อ');
+                    return;
+                }
+                if (!lineId) {
+                    setAuthError('กรุณากรอก LINE ID');
+                    return;
+                }
+                if (password.length < 4) {
+                    setAuthError('กรุณาตั้งรหัสบัญชีอย่างน้อย 4 ตัวอักษร');
+                    return;
+                }
+
+                const normalizedLine = lineId.toLowerCase();
+                const normalizedName = name.toLowerCase();
+                const existing = (appState.members || []).find(
+                    (m) => String(m.lineId || '').toLowerCase() === normalizedLine || String(m.name || '').toLowerCase() === normalizedName
+                );
+
+                if (existing) {
+                    if (String(existing.password || '') !== password) {
+                        setAuthError('บัญชีนี้มีอยู่แล้วและรหัสบัญชีไม่ถูกต้อง');
+                        return;
+                    }
+                    if (agentCode) existing.agentCode = agentCode;
+                    appState.sessionMemberId = existing.id;
+                    saveAppState();
+                    closeModal();
+                    renderStorefront();
+                    showToast(`เข้าสู่ระบบแล้ว ยินดีต้อนรับ ${existing.name}`);
+                    return;
+                }
+
+                const newMember = {
+                    id: 'mem-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                    name,
+                    lineId,
+                    password,
+                    agentCode,
+                    balance: 0,
+                    points: 0,
+                    createdAt: new Date().toISOString()
+                };
+
+                appState.members.push(newMember);
+                appState.sessionMemberId = newMember.id;
+                saveAppState();
+                closeModal();
+                renderStorefront();
+                showToast(`สมัครสมาชิกสำเร็จ ยินดีต้อนรับ ${name}`);
+            } catch (err) {
+                setAuthError('เกิดข้อผิดพลาดชั่วคราว กรุณาลองใหม่อีกครั้ง');
+            }
+        }
+
+        function handleMemberLoginSubmit(event) {
+            if (event) event.preventDefault();
+            try {
+                const identifier = (document.getElementById('loginMemberIdentifier')?.value || '').trim().toLowerCase();
+                const password = (document.getElementById('loginMemberPassword')?.value || '').trim();
+
+                if (!identifier || !password) {
+                    setAuthError('กรุณากรอกชื่อหรือ LINE ID และรหัสบัญชี');
+                    return;
+                }
+
+                const found = (appState.members || []).find(
+                    (m) => String(m.name || '').toLowerCase() === identifier || String(m.lineId || '').toLowerCase() === identifier
+                );
+
+                if (!found) {
+                    setAuthError('ไม่พบบัญชีสมาชิกนี้');
+                    return;
+                }
+
+                if (String(found.password || '') !== password) {
+                    setAuthError('รหัสบัญชีไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
+                    return;
+                }
+
+                appState.sessionMemberId = found.id;
+                saveAppState();
+                closeModal();
+                renderStorefront();
+                showToast(`เข้าสู่ระบบแล้ว ยินดีต้อนรับ ${found.name}`);
+            } catch (err) {
+                setAuthError('เกิดข้อผิดพลาดชั่วคราว กรุณาลองใหม่อีกครั้ง');
+            }
+        }
+
+        function logoutMember() {
+            try {
+                appState.sessionMemberId = null;
+                saveAppState();
+                renderStorefront();
+                showToast('ออกจากระบบแล้ว');
+            } catch (e) {}
+        }
+
+        function renderAccountTab() {
+            const box = document.getElementById('accountTabContent');
+            if (!box) return;
+
+            const member = getCurrentMember();
+            if (!member) {
+                box.innerHTML = `
+                    <div class="soft-motion-card glass-card rounded-3xl p-5 text-center space-y-3">
+                        <div class="bubble-float w-14 h-14 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h3 class="font-bold text-base text-slate-800">บัญชีของฉัน</h3>
+                        <p class="text-xs text-slate-500">สมัครสมาชิกหรือเข้าสู่ระบบเพื่อดูยอดเงินในเว็บ แต้มสะสม และเติมเงินเข้าเว็บ</p>
+                        <div class="flex items-center justify-center gap-2.5 pt-1">
+                            <button type="button" onclick="openAuthModal('register')" class="soft-motion-btn px-5 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer">
+                                สมัครสมาชิก
+                            </button>
+                            <button type="button" onclick="openAuthModal('login')" class="soft-motion-btn px-5 py-2.5 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs sm:text-sm font-bold cursor-pointer">
+                                เข้าสู่ระบบ
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const isAgent = isMemberAgent(member);
+            const myTopups = appState.topups.filter((t) => t.memberId === member.id);
+
+            box.innerHTML = `
+                <div class="space-y-4">
+                    <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">${escapeHtml(member.name)}</p>
+                                <p class="text-xs text-slate-500">LINE ID: ${escapeHtml(member.lineId)}</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${isAgent ? 'bg-pink-500 text-white' : 'bg-pink-100 text-pink-700'}">
+                                ${isAgent ? 'ตัวแทนพิเศษ' : 'สมาชิกทั่วไป'}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-pink-50 border border-pink-100">
+                                <p class="text-xs text-slate-500">ยอดเงินคงเหลือ</p>
+                                <p class="text-lg font-bold text-pink-600 mt-0.5">${formatBath(member.balance)}</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-100">
+                                <p class="text-xs text-slate-500">แต้มสะสม</p>
+                                <p class="text-lg font-bold text-rose-600 mt-0.5">${Number(member.points) || 0} แต้ม</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-1">
+                            <button type="button" onclick="openTopupModal()" class="soft-motion-btn flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer">
+                                เติมเงินเข้าเว็บ
+                            </button>
+                            <button type="button" onclick="logoutMember()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs sm:text-sm font-bold cursor-pointer">
+                                ออกจากระบบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-2.5">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-800">ประวัติการแจ้งเติมเงิน</h3>
+                        ${myTopups.length ? myTopups.map((t) => `
+                            <div class="p-3 rounded-2xl bg-pink-50/70 border border-pink-100 flex items-center justify-between text-xs">
+                                <div>
+                                    <p class="font-bold text-slate-700">${escapeHtml(t.status)}</p>
+                                    <p class="text-[11px] text-slate-400">${formatDateThai(t.createdAt)}</p>
+                                </div>
+                                <span class="font-bold text-pink-600">${Number(t.amount) > 0 ? formatBath(t.amount) : (Number(t.claimedAmount) > 0 ? `แจ้ง ${formatBath(t.claimedAmount)}` : 'รอแอดมินตรวจสอบ')}</span>
+                            </div>
+                        `).join('') : `<p class="text-xs text-slate-400 text-center py-3">ยังไม่มีรายการแจ้งเติมเงิน</p>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        function copyTextToClipboard(text, toastMsg = 'คัดลอกแล้ว') {
+            const val = String(text || '');
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(val).catch(() => {});
+                }
+            } catch (e) {}
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = val;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+            showToast(toastMsg);
+        }
+
+        function copyAdminPaymentAccount() {
+            copyTextToClipboard(appState.shop.paymentAccountNo || '098-7-65432-1', 'คัดลอกเลขบัญชีแล้ว');
+        }
+
+        function openTopupModal() {
+            const member = getCurrentMember();
+            if (!member) {
+                openAuthModal('login');
+                return;
+            }
+            pendingTopupSlipDataUrl = '';
+            const provider = escapeHtml(appState.shop.paymentProvider || 'ธนาคารกสิกรไทย / PromptPay');
+            const accountNo = escapeHtml(appState.shop.paymentAccountNo || '098-7-65432-1');
+            const accountName = escapeHtml(appState.shop.paymentAccountName || 'นางสาว แม่ค้า พรีเมียม');
+            const qrUrl = appState.shop.paymentQrDataUrl || '';
+
+            openModalHtml(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-base text-pink-700">💳 เติมเงินเข้าเว็บ</h3>
+                        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-pink-50 text-slate-500 hover:text-pink-600 flex items-center justify-center cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- Admin Bank / PromptPay / QR Transfer Card -->
+                    <div class="p-3.5 rounded-2xl bg-pink-50/95 border border-pink-200 text-center space-y-2">
+                        <p class="text-xs font-bold text-pink-700 leading-relaxed">
+                            โอนเงินเข้าบัญชีด้านล่าง แล้วส่งสลิปให้แอดมินกดเพิ่มเงินเข้าเว็บ
+                        </p>
+                        ${qrUrl ? `
+                            <div class="w-36 h-36 rounded-2xl bg-white p-1.5 mx-auto border border-pink-200 shadow-2xs overflow-hidden">
+                                <img src="${qrUrl}" alt="คิวอาร์โค้ดบัญชี" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        ` : `
+                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-pink-200 to-rose-200 mx-auto flex items-center justify-center text-white font-bold text-sm shadow-2xs border-2 border-white">
+                                PromptPay
+                            </div>
+                        `}
+                        <p class="text-xs font-bold text-slate-700">${provider}</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="text-sm sm:text-base font-bold text-pink-600 tracking-wide">${accountNo}</span>
+                            <button type="button" onclick="copyAdminPaymentAccount()" class="px-2.5 py-1 rounded-full bg-pink-200 hover:bg-pink-300 text-pink-800 text-[11px] font-bold transition cursor-pointer">
+                                คัดลอก
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-slate-500">ชื่อบัญชี: ${accountName}</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">จำนวนเงินที่โอน (บาท):</label>
+                        <input id="topupAmountInput" type="number" min="1" placeholder="ระบุจำนวนเงินที่โอน เช่น 100" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 text-xs sm:text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">หลักฐานการโอนเงิน (สลิป):</label>
+                        <input id="topupSlipFileInput" type="file" accept="image/*" class="hidden" onchange="handleTopupSlipSelected(event)">
+                        <button type="button" onclick="document.getElementById('topupSlipFileInput').click()" class="w-full py-3 rounded-2xl border-2 border-dashed border-pink-300 bg-pink-50/70 hover:bg-pink-100/70 text-pink-700 text-xs sm:text-sm font-bold transition cursor-pointer">
+                            📸 อัปโหลดรูปภาพ 🩷
+                        </button>
+                        <div id="topupSlipPreviewWrap" class="hidden mt-2.5">
+                            <img id="topupSlipPreviewImg" src="" alt="ตัวอย่างสลิป" class="max-h-44 mx-auto rounded-2xl border border-pink-200 object-contain bg-white p-1">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="submitTopupSlip()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                        ตกลง
+                    </button>
+                </div>
+            `);
+        }
+
+        // =========================================================================
+        // STOREFRONT RENDERING (NON-OVERLAPPING ACCOUNT & PROFILE CARDS)
+        // =========================================================================
+        function renderCustomerAccountHeaderCard() {
+            const cardEl = document.getElementById('customerAccountHeaderCard');
+            if (!cardEl) return;
+
+            const member = getCurrentMember();
+            if (!member) {
+                cardEl.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start sm:items-center gap-3 min-w-0">
+                            <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-500 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div class="min-w-0 flex-1 space-y-0.5">
+                                <p class="text-xs font-bold text-pink-600 leading-snug">บัญชีลูกค้า</p>
+                                <h2 class="text-sm sm:text-base font-bold text-slate-800 leading-snug">ยังไม่ได้เข้าสู่ระบบ</h2>
+                                <p class="text-xs text-slate-500 leading-relaxed">สมัครสมาชิกหรือเข้าสู่ระบบเพื่อดูยอดเงิน แต้มสะสม และเติมเงิน</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0 pt-1 sm:pt-0">
+                            <button type="button" onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 text-white text-xs font-bold shadow-xs whitespace-nowrap cursor-pointer">
+                                สมัครสมาชิก
+                            </button>
+                            <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-bold whitespace-nowrap cursor-pointer">
+                                เข้าสู่ระบบ
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const isAgent = isMemberAgent(member);
+            const pointsVal = Number(member.points) || 0;
+
+            cardEl.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                            <div class="min-w-0 flex-1 space-y-0.5">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-xs font-bold text-pink-600">บัญชีลูกค้า</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAgent ? 'bg-pink-500 text-white' : 'bg-pink-100 text-pink-700'}">
+                                        ${isAgent ? 'ตัวแทนพิเศษ' : 'สมาชิก'}
+                                    </span>
+                                </div>
+                                <h2 class="text-sm sm:text-base font-bold text-slate-800 truncate">${escapeHtml(member.name)}</h2>
+                                <p class="text-xs text-slate-500 truncate">LINE ID: ${escapeHtml(member.lineId)}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="openTopupModal()" class="px-3 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold whitespace-nowrap cursor-pointer">
+                                เติมเงินเข้าเว็บ
+                            </button>
+                            <button type="button" onclick="logoutMember()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold whitespace-nowrap cursor-pointer">
+                                ออกจากระบบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <div class="px-3 py-2 rounded-2xl bg-pink-50/90 border border-pink-100 flex items-center justify-between gap-2">
+                            <span class="text-xs text-slate-500">ยอดเงินคงเหลือ</span>
+                            <span class="text-sm font-bold text-pink-600">${formatBath(member.balance)}</span>
+                        </div>
+                        <div class="px-3 py-2 rounded-2xl bg-rose-50/90 border border-rose-100 flex items-center justify-between gap-2">
+                            <span class="text-xs text-slate-500">แต้มสะสม</span>
+                            <span class="text-sm font-bold text-rose-600">${pointsVal} แต้ม</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function syncProfileAndCustomerHeaderVisibility() {
+            const shopProfileCard = document.getElementById('shopProfileCard');
+            const customerHeaderCard = document.getElementById('customerAccountHeaderCard');
+            const isProductsTab = activeMainTab === 'products';
+
+            if (shopProfileCard) {
+                if (isProductsTab) shopProfileCard.classList.remove('hidden');
+                else shopProfileCard.classList.add('hidden');
+            }
+
+            if (customerHeaderCard) {
+                if (!isProductsTab) {
+                    renderCustomerAccountHeaderCard();
+                    customerHeaderCard.classList.remove('hidden');
+                } else {
+                    customerHeaderCard.classList.add('hidden');
+                }
+            }
+        }
+
+        function renderStorefront() {
+            const member = getCurrentMember();
+            const isAgent = isMemberAgent(member);
+            const pointsVal = member ? (Number(member.points) || 0) : 0;
+
+            const nameEl = document.getElementById('profileShopName');
+            const statusEl = document.getElementById('profileStatusText');
+            const bioEl = document.getElementById('profileShopBio');
+            if (nameEl) nameEl.textContent = appState.shop.name || 'Pepper Store 🎀';
+            if (statusEl) statusEl.textContent = appState.shop.statusText || 'พร้อมให้บริการ 24 ชม.';
+            if (bioEl) bioEl.textContent = appState.shop.bio || 'ร้านแอปพรีเมียมพาสเทล ส่งไว เติมเงินเข้าเว็บ สะสมแต้ม & ราคาตัวแทน';
+
+            const coverBox = document.getElementById('coverBannerBox');
+            const coverImg = document.getElementById('coverBannerImg');
+            if (coverBox && coverImg) {
+                if (appState.shop.coverDataUrl) {
+                    coverImg.src = appState.shop.coverDataUrl;
+                    coverBox.classList.remove('hidden');
+                } else {
+                    coverImg.removeAttribute('src');
+                    coverBox.classList.add('hidden');
+                }
+            }
+
+            const bowFallback = document.getElementById('profileBowFallback');
+            const avatarImg = document.getElementById('profileAvatarImg');
+            if (avatarImg) {
+                if (appState.shop.avatarDataUrl) {
+                    avatarImg.src = appState.shop.avatarDataUrl;
+                    avatarImg.classList.remove('hidden');
+                    if (bowFallback) bowFallback.classList.add('hidden');
+                } else {
+                    avatarImg.removeAttribute('src');
+                    avatarImg.classList.add('hidden');
+                    if (bowFallback) bowFallback.classList.remove('hidden');
+                }
+            }
+
+            const memberPill = document.getElementById('headerMemberPill');
+            const rightBadge = document.getElementById('profileRightBadge');
+            if (member) {
+                if (memberPill) {
+                    memberPill.innerHTML = `
+                        <button type="button" onclick="switchMainTab('account')" class="px-3 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold transition cursor-pointer">
+                            ${formatBath(member.balance)}
+                        </button>
+                    `;
+                }
+                if (rightBadge) {
+                    rightBadge.innerHTML = `
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${isAgent ? 'bg-pink-500 text-white' : 'bg-pink-100 text-pink-700'}">
+                            ${isAgent ? `${pointsVal} แต้ม • ตัวแทน` : `${pointsVal} แต้ม`}
+                        </span>
+                    `;
+                }
+            } else {
+                if (memberPill) {
+                    memberPill.innerHTML = `
+                        <button type="button" onclick="openAuthModal('register')" class="px-3 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold transition cursor-pointer">
+                            สมัครสมาชิก
+                        </button>
+                    `;
+                }
+                if (rightBadge) {
+                    rightBadge.innerHTML = `
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-100 text-pink-700">
+                            0 แต้ม
+                        </span>
+                    `;
+                }
+            }
+
+            const contactRow = document.getElementById('contactButtonsRow');
+            if (contactRow) {
+                contactRow.innerHTML = (appState.contacts || []).map((c, idx) => `
+                    <a href="${escapeAttr(c.url || '#')}" target="_blank" rel="noopener noreferrer" style="animation-delay:${idx * 0.25}s;" class="soft-motion-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-2xs transition hover:opacity-90 ${c.bgClass || 'bg-pink-500 text-white'}">
+                        <i class="${escapeAttr(c.icon || 'fa-solid fa-link')}"></i>
+                        <span>${escapeHtml(c.label || 'ติดต่อ')}</span>
+                    </a>
+                `).join('');
+            }
+
+            syncProfileAndCustomerHeaderVisibility();
+            renderCategoryTabs();
+            renderProductsGrid();
+            renderHistoryTab();
+            renderRewardsTab();
+            renderCodesTab();
+            renderAccountTab();
+        }
+
+        function renderCategoryTabs() {
+            const bar = document.getElementById('categoryTabsBar');
+            if (!bar) return;
+            const cats = appState.categories.includes('ทั้งหมด') ? appState.categories : ['ทั้งหมด', ...appState.categories];
+            if (!cats.includes(activeCategory)) activeCategory = cats[0];
+
+            bar.innerHTML = cats.map((cat) => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectCategory('${escapeJsString(cat)}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition cursor-pointer ${
+                            isActive
+                                ? 'bg-gradient-to-r from-pink-500 to-rose-400 text-white shadow-xs'
+                                : 'glass-card text-slate-600 hover:text-pink-600'
+                        }"
+                    >
+                        ${escapeHtml(cat)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryTabs();
+            renderProductsGrid();
+        }
+
+        function renderProductsGrid() {
+            const grid = document.getElementById('productsGrid');
+            if (!grid) return;
+            const member = getCurrentMember();
+            const isAgent = isMemberAgent(member);
+
+            const filtered = appState.products.filter((p) => {
+                if (activeCategory === 'ทั้งหมด') return true;
+                return p.category === activeCategory;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="col-span-2 glass-card rounded-3xl p-8 text-center text-slate-500 text-xs sm:text-sm">
+                        ยังไม่มีสินค้าในหมวดหมู่นี้
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((prod, idx) => {
+                const variants = Array.isArray(prod.variants) && prod.variants.length
+                    ? prod.variants
+                    : [{ id: 'default', label: 'แพ็กเกจมาตรฐาน', normalPrice: 0, agentPrice: 0, stock: 0 }];
+
+                const totalStock = variants.reduce((sum, v) => sum + Math.max(0, Number(v.stock) || 0), 0);
+                const minNormal = Math.min(...variants.map((v) => Math.max(0, Number(v.normalPrice) || 0)));
+                const minAgent = Math.min(...variants.map((v) => v.agentPrice !== undefined && v.agentPrice !== '' ? Math.max(0, Number(v.agentPrice) || 0) : Math.max(0, Number(v.normalPrice) || 0)));
+                const displayPrice = isAgent ? minAgent : minNormal;
+
+                return `
+                    <div
+                        style="animation-delay:${(idx % 6) * 0.3}s;"
+                        ${totalStock > 0 ? `onclick="openProductOrderModal('${escapeJsString(prod.id)}')"` : ''}
+                        class="bubble-float glass-card rounded-3xl p-3.5 flex flex-col justify-between gap-2.5 shadow-sm transition ${totalStock > 0 ? 'hover:border-pink-300 cursor-pointer' : 'opacity-75'}"
+                    >
+                        <div class="flex items-start justify-between gap-1">
+                            <span class="sparkle-twinkle text-amber-300 text-xs leading-none">✦</span>
+                            ${prod.badgeText
+                                ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${prod.badgeClass || 'bg-pink-100 text-pink-700'}">${escapeHtml(prod.badgeText)}</span>`
+                                : '<span></span>'
+                            }
+                        </div>
+
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-14 h-14 rounded-2xl bg-white border border-pink-100 shadow-2xs flex items-center justify-center text-3xl mb-2">
+                                ${escapeHtml(prod.icon || '🛍️')}
+                            </div>
+                            <h3 class="font-bold text-sm text-slate-800 leading-snug">${escapeHtml(prod.name)}</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${escapeHtml(prod.desc || '')}</p>
+                        </div>
+
+                        <div class="pt-2 border-t border-pink-100/80 space-y-1.5">
+                            <div class="flex items-center justify-between text-[10px] text-slate-500">
+                                <span>ราคาปกติ ${formatBath(minNormal)}</span>
+                                <span class="text-pink-600 font-bold">ตัวแทน ${formatBath(minAgent)}</span>
+                            </div>
+                            <div class="flex items-end justify-between gap-1.5">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 leading-none">${isAgent ? 'ราคาตัวแทน' : 'เริ่มต้น'}</p>
+                                    <p class="text-sm sm:text-base font-bold text-rose-500 leading-tight mt-0.5">${formatBath(displayPrice)}</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold ${totalStock > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-500'} shrink-0">
+                                    ${totalStock > 0 ? `เหลือ ${totalStock} ชิ้น` : 'หมด'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openProductOrderModal(productId) {
+            const product = appState.products.find((p) => p.id === productId);
+            if (!product) return;
+
+            const member = getCurrentMember();
+            if (!member) {
+                showToast('กรุณาสมัครสมาชิกหรือเข้าสู่ระบบก่อนสั่งซื้อ');
+                openAuthModal('login');
+                return;
+            }
+
+            const variants = product.variants || [];
+            const rowsHtml = variants.map((v, index) => {
+                const normalP = Math.max(0, Number(v.normalPrice) || 0);
+                const agentP = v.agentPrice !== undefined && v.agentPrice !== '' ? Math.max(0, Number(v.agentPrice) || 0) : normalP;
+                const priceForUser = getVariantPrice(v, member);
+                const stock = Math.max(0, Number(v.stock) || 0);
+                const disabledAttr = stock <= 0 ? 'disabled' : '';
+                const checkedAttr = index === 0 && stock > 0 ? 'checked' : '';
+
+                return `
+                    <label class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${stock > 0 ? 'border-pink-200 bg-white hover:bg-pink-50/50 cursor-pointer' : 'border-slate-200 bg-slate-50 opacity-60 cursor-not-allowed'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="radio" name="selectedVariantId" value="${escapeAttr(v.id)}" ${checkedAttr} ${disabledAttr} class="accent-pink-500">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(v.label)}</p>
+                                <p class="text-[11px] text-slate-500">
+                                    ราคาปกติ ${formatBath(normalP)} • ราคาตัวแทน ${formatBath(agentP)} • เหลือ ${stock} ชิ้น
+                                </p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-pink-600 shrink-0">${formatBath(priceForUser)}</span>
+                    </label>
+                `;
+            }).join('');
+
+            openModalHtml(`
+                <div class="space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-pink-100 flex items-center justify-center text-2xl">
+                                ${escapeHtml(product.icon || '🛍️')}
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-800">${escapeHtml(product.name)}</h3>
+                                <p class="text-xs text-slate-500">ยอดเงินในเว็บ: <strong class="text-pink-600">${formatBath(member.balance)}</strong></p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-pink-50 text-slate-500 hover:text-pink-600 flex items-center justify-center cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">${rowsHtml}</div>
+
+                    <button type="button" onclick="submitProductOrder('${escapeJsString(product.id)}')" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                        ยืนยันสั่งซื้อ
+                    </button>
+                </div>
+            `);
+        }
+
+        function submitProductOrder(productId) {
+            const member = getCurrentMember();
+            if (!member) {
+                openAuthModal('login');
+                return;
+            }
+
+            const product = appState.products.find((p) => p.id === productId);
+            if (!product) return;
+
+            const chosenRadio = document.querySelector('input[name="selectedVariantId"]:checked');
+            if (!chosenRadio) {
+                showToast('กรุณาเลือกแพ็กเกจสินค้า');
+                return;
+            }
+
+            const variant = (product.variants || []).find((v) => v.id === chosenRadio.value);
+            if (!variant) return;
+
+            const currentStock = Math.max(0, Number(variant.stock) || 0);
+            if (currentStock <= 0) {
+                showToast('แพ็กเกจนี้สินค้าหมดแล้ว');
+                return;
+            }
+
+            const price = getVariantPrice(variant, member);
+            const currentBalance = Number(member.balance) || 0;
+            if (currentBalance < price) {
+                showToast('ยอดเงินในบัญชีไม่พอ กรุณาเติมเงินเข้าเว็บก่อน');
+                openTopupModal();
+                return;
+            }
+
+            const earnedPoints = Math.max(0, Number(appState.shop.pointsPerOrder) || 0);
+            member.balance = currentBalance - price;
+            member.points = (Number(member.points) || 0) + earnedPoints;
+            variant.stock = currentStock - 1;
+
+            appState.orders.unshift({
+                id: 'ord-' + Date.now(),
+                memberId: member.id,
+                memberName: member.name,
+                lineId: member.lineId,
+                isAgent: isMemberAgent(member),
+                productName: product.name,
+                variantLabel: variant.label,
+                price: price,
+                earnedPoints: earnedPoints,
+                status: 'กำลังจัดส่ง',
+                createdAt: new Date().toISOString()
+            });
+
+            saveAppState();
+            renderStorefront();
+
+            openModalHtml(`
+                <div class="text-center py-3 space-y-4">
+                    <div class="bubble-float w-16 h-16 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-3xl mx-auto">
+                        🎀
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+                        รับออเดอร์คับ แอดมินกำลังจัดส่งออเดอร์ หากสั่งซื้อเสร็จแล้วกรุณาแท็กเรียกในกลุ่ม
+                    </p>
+                    <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-sm font-bold cursor-pointer">
+                        ตกลง
+                    </button>
+                </div>
+            `);
+        }
+
+        // =========================================================================
+        // 5-TAB NAVIGATION: สินค้า, ประวัติการซื้อ, แลกแต้ม, รับรหัส, บัญชี
+        // =========================================================================
+        function switchMainTab(tabName) {
+            activeMainTab = tabName;
+            ['products', 'history', 'rewards', 'codes', 'account'].forEach((t) => {
+                const section = document.getElementById('tab-' + t);
+                if (section) {
+                    if (t === tabName) section.classList.remove('hidden');
+                    else section.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+                const isSelected = btn.getAttribute('data-nav') === tabName;
+                btn.className = isSelected
+                    ? 'nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-pink-600 bg-pink-50 transition cursor-pointer'
+                    : 'nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-semibold text-slate-500 hover:text-pink-600 transition cursor-pointer';
+            });
+
+            syncProfileAndCustomerHeaderVisibility();
+            renderHistoryTab();
+            renderRewardsTab();
+            renderCodesTab();
+            renderAccountTab();
+        }
+
+        function renderHistoryTab() {
+            const listEl = document.getElementById('purchaseHistoryList');
+            const badgeEl = document.getElementById('historyCountBadge');
+            if (!listEl) return;
+
+            const member = getCurrentMember();
+            if (!member) {
+                if (badgeEl) badgeEl.textContent = '0 รายการ';
+                listEl.innerHTML = `
+                    <div class="text-center py-6 space-y-3">
+                        <p class="text-xs sm:text-sm text-slate-500">เข้าสู่ระบบเพื่อดูประวัติการซื้อของคุณ</p>
+                        <button type="button" onclick="openAuthModal('login')" class="px-4 py-2 rounded-2xl bg-pink-500 text-white text-xs font-bold cursor-pointer">
+                            เข้าสู่ระบบ
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const myOrders = appState.orders.filter((o) => o.memberId === member.id);
+            if (badgeEl) badgeEl.textContent = `${myOrders.length} รายการ`;
+
+            if (!myOrders.length) {
+                listEl.innerHTML = `<p class="text-center py-6 text-xs sm:text-sm text-slate-500">ยังไม่มีประวัติการซื้อ</p>`;
+                return;
+            }
+
+            listEl.innerHTML = myOrders.map((o, idx) => `
+                <div style="animation-delay:${(idx % 5) * 0.22}s;" class="soft-motion-card p-3 rounded-2xl bg-pink-50/70 border border-pink-100 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(o.productName)} — ${escapeHtml(o.variantLabel)}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">${formatDateThai(o.createdAt)} • +${o.earnedPoints || 0} แต้ม</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-xs sm:text-sm font-bold text-pink-600">${formatBath(o.price)}</p>
+                        <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white text-pink-600 border border-pink-200">${escapeHtml(o.status || 'กำลังจัดส่ง')}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderRewardsTab() {
+            const pointsEl = document.getElementById('rewardsPointsDisplay');
+            const gridEl = document.getElementById('rewardsGrid');
+            const histEl = document.getElementById('redemptionHistoryList');
+            if (!gridEl) return;
+
+            const member = getCurrentMember();
+            const currentPoints = member ? (Number(member.points) || 0) : 0;
+            if (pointsEl) pointsEl.textContent = String(currentPoints);
+
+            gridEl.innerHTML = (appState.rewards || []).map((rew, idx) => {
+                const cost = Math.max(1, Number(rew.pointsCost) || 0);
+                const canRedeem = Boolean(member && currentPoints >= cost);
+                const missing = Math.max(0, cost - currentPoints);
+                const progressPct = Math.min(100, Math.round((currentPoints / cost) * 100));
+
+                return `
+                    <div style="animation-delay:${(idx % 5) * 0.28}s;" class="bubble-float glass-card rounded-3xl p-3.5 flex flex-col items-center text-center justify-between gap-2.5 shadow-sm">
+                        <div class="w-full flex items-center justify-between">
+                            <span class="sparkle-twinkle text-pink-400 text-xs">✦</span>
+                            <span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[11px] font-bold">${cost} แต้ม</span>
+                        </div>
+
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${escapeAttr(rew.appBg || 'from-pink-100 to-rose-100')} border-2 border-white shadow-xs flex items-center justify-center text-3xl">
+                            ${escapeHtml(rew.appIcon || '📱')}
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-xs sm:text-sm text-slate-800">${escapeHtml(rew.title)}</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${escapeHtml(rew.desc || '')}</p>
+                        </div>
+
+                        <div class="w-full h-1.5 rounded-full bg-pink-100 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-pink-400 to-rose-400 rounded-full" style="width:${progressPct}%"></div>
+                        </div>
+
+                        <button
+                            type="button"
+                            ${canRedeem ? `onclick="openRedeemConfirmModal('${escapeJsString(rew.id)}')"` : 'disabled'}
+                            class="w-full py-2 rounded-2xl text-[11px] font-bold transition ${
+                                canRedeem
+                                    ? 'bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white shadow-xs cursor-pointer'
+                                    : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                            }"
+                        >
+                            ${!member
+                                ? 'เข้าสู่ระบบก่อนแลก'
+                                : (canRedeem ? 'แลกเลย' : `ขาดอีก ${missing} แต้ม`)
+                            }
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            if (histEl) {
+                const myRedemptions = member
+                    ? appState.redemptions.filter((r) => r.memberId === member.id)
+                    : [];
+                if (!myRedemptions.length) {
+                    histEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">ยังไม่มีประวัติการแลกของรางวัล</p>`;
+                } else {
+                    histEl.innerHTML = myRedemptions.map((r) => `
+                        <div class="p-2.5 rounded-2xl bg-pink-50/70 border border-pink-100 flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-700">${escapeHtml(r.rewardTitle)}</span>
+                            <span class="text-pink-600 font-bold">-${r.pointsCost} แต้ม</span>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        // =========================================================================
+        // TAB 4: CODE INBOX (รับรหัส - Separate Email & Password with Copy Buttons)
+        // =========================================================================
+        function renderCodesTab() {
+            const listEl = document.getElementById('codesInboxList');
+            const badgeEl = document.getElementById('codesCountBadge');
+            if (!listEl) return;
+
+            const member = getCurrentMember();
+            if (!member) {
+                if (badgeEl) badgeEl.textContent = '0 รายการ';
+                listEl.innerHTML = `
+                    <div class="text-center py-6 space-y-3">
+                        <p class="text-xs sm:text-sm text-slate-500">เข้าสู่ระบบเพื่อรับอีเมลและรหัสผ่านที่แอดมินจัดส่งให้</p>
+                        <button type="button" onclick="openAuthModal('login')" class="px-4 py-2 rounded-2xl bg-pink-500 text-white text-xs font-bold cursor-pointer">
+                            เข้าสู่ระบบ
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const myCodes = (appState.deliveredCodes || []).filter((c) => c.memberId === member.id);
+            if (badgeEl) badgeEl.textContent = `${myCodes.length} รายการ`;
+
+            if (!myCodes.length) {
+                listEl.innerHTML = `<p class="text-center py-6 text-xs sm:text-sm text-slate-400">ยังไม่มีรหัสที่แอดมินส่งให้ในขณะนี้</p>`;
+                return;
+            }
+
+            listEl.innerHTML = myCodes.map((item, idx) => {
+                const emailVal = item.emailText !== undefined ? item.emailText : (item.codeText || '');
+                const passwordVal = item.passwordText !== undefined ? item.passwordText : '';
+
+                return `
+                    <div
+                        style="animation-delay:${(idx % 5) * 0.22}s;"
+                        class="soft-motion-card p-3.5 rounded-2xl bg-pink-50/80 border border-pink-200 space-y-2.5"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-xs sm:text-sm font-bold text-slate-800">${escapeHtml(item.itemTitle || 'บัญชีสินค้าพรีเมียม')}</p>
+                            <span class="text-[11px] text-slate-400 shrink-0">${formatDateThai(item.createdAt)}</span>
+                        </div>
+
+                        <!-- Separate Email / User Field + Copy Button -->
+                        <div class="p-2.5 rounded-2xl bg-white border border-pink-100 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-bold text-slate-400">อีเมล / ยูสเซอร์</p>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800 break-all select-all">${escapeHtml(emailVal || '-')}</p>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="copyTextToClipboard('${escapeJsString(emailVal)}', 'คัดลอกอีเมลแล้ว')"
+                                class="px-3 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-[11px] font-bold shrink-0 transition cursor-pointer"
+                            >
+                                คัดลอก
+                            </button>
+                        </div>
+
+                        <!-- Separate Password Field + Copy Button -->
+                        <div class="p-2.5 rounded-2xl bg-white border border-pink-100 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-bold text-slate-400">รหัสผ่าน</p>
+                                <p class="text-xs sm:text-sm font-bold text-pink-600 break-all select-all">${escapeHtml(passwordVal || '-')}</p>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="copyTextToClipboard('${escapeJsString(passwordVal)}', 'คัดลอกรหัสผ่านแล้ว')"
+                                class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-[11px] font-bold shrink-0 transition cursor-pointer"
+                            >
+                                คัดลอก
+                            </button>
+                        </div>
+
+                        ${item.note ? `<p class="text-[11px] text-slate-600 pt-0.5">หมายเหตุ: ${escapeHtml(item.note)}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openRedeemConfirmModal(rewardId) {
+            const member = getCurrentMember();
+            if (!member) {
+                openAuthModal('login');
+                return;
+            }
+            const reward = (appState.rewards || []).find((r) => r.id === rewardId);
+            if (!reward) return;
+
+            const cost = Math.max(1, Number(reward.pointsCost) || 0);
+            const currentPoints = Number(member.points) || 0;
+            if (currentPoints < cost) {
+                showToast('แต้มยังไม่ครบตามเกณฑ์');
+                return;
+            }
+
+            openModalHtml(`
+                <div class="text-center py-2 space-y-4">
+                    <div class="bubble-float w-16 h-16 rounded-2xl bg-gradient-to-br ${escapeAttr(reward.appBg || 'from-pink-100 to-rose-100')} border-2 border-white shadow-xs flex items-center justify-center text-3xl mx-auto">
+                        ${escapeHtml(reward.appIcon || '🎁')}
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-base font-bold text-slate-800">ยืนยันที่จะแลกสินค้า</h3>
+                        <p class="text-xs text-slate-600 font-semibold">${escapeHtml(reward.title)} (ใช้ ${cost} แต้ม)</p>
+                        <p class="text-[11px] text-slate-400">แต้มคงเหลือหลังแลก: ${currentPoints - cost} แต้ม</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <button
+                            type="button"
+                            onclick="closeModal()"
+                            class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs sm:text-sm font-bold transition cursor-pointer"
+                        >
+                            ยกเลิก
+                        </button>
+                        <button
+                            type="button"
+                            onclick="redeemRewardItem('${escapeJsString(reward.id)}')"
+                            class="py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
+                        >
+                            ยืนยัน
+                        </button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function redeemRewardItem(rewardId) {
+            const member = getCurrentMember();
+            if (!member) {
+                openAuthModal('login');
+                return;
+            }
+            const reward = appState.rewards.find((r) => r.id === rewardId);
+            if (!reward) return;
+
+            const cost = Math.max(1, Number(reward.pointsCost) || 0);
+            const currentPoints = Number(member.points) || 0;
+            if (currentPoints < cost) {
+                showToast('แต้มยังไม่ครบตามเกณฑ์');
+                return;
+            }
+
+            member.points = currentPoints - cost;
+            appState.redemptions.unshift({
+                id: 'red-' + Date.now(),
+                memberId: member.id,
+                memberName: member.name,
+                lineId: member.lineId,
+                rewardTitle: reward.title,
+                pointsCost: cost,
+                status: 'กำลังจัดส่งรหัส',
+                createdAt: new Date().toISOString()
+            });
+
+            saveAppState();
+            renderStorefront();
+
+            openModalHtml(`
+                <div class="text-center py-3 space-y-4">
+                    <div class="bubble-float w-16 h-16 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-3xl mx-auto">
+                        🎀
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+                        แลกสินค้าสำเร็จระบบกำลังจัดส่งรหัสให้
+                    </p>
+                    <button
+                        type="button"
+                        onclick="closeModal()"
+                        class="w-full py-2.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-sm font-bold cursor-pointer"
+                    >
+                        ตกลง
+                    </button>
+                </div>
+            `);
+        }
+
+        function handleTopupSlipSelected(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                pendingTopupSlipDataUrl = String(reader.result || '');
+                const wrap = document.getElementById('topupSlipPreviewWrap');
+                const img = document.getElementById('topupSlipPreviewImg');
+                if (wrap && img && pendingTopupSlipDataUrl) {
+                    img.src = pendingTopupSlipDataUrl;
+                    wrap.classList.remove('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitTopupSlip() {
+            const member = getCurrentMember();
+            if (!member) {
+                openAuthModal('login');
+                return;
+            }
+
+            const rawAmt = Number(document.getElementById('topupAmountInput')?.value || 0);
+            if (!pendingTopupSlipDataUrl) {
+                showToast('กรุณากด 📸 อัปโหลดรูปภาพสลิปก่อน');
+                return;
+            }
+
+            appState.topups.unshift({
+                id: 'top-' + Date.now(),
+                memberId: member.id,
+                memberName: member.name,
+                lineId: member.lineId,
+                slipDataUrl: pendingTopupSlipDataUrl,
+                claimedAmount: rawAmt > 0 ? rawAmt : 0,
+                amount: 0,
+                status: 'รอแอดมินเติมเงิน',
+                createdAt: new Date().toISOString()
+            });
+
+            pendingTopupSlipDataUrl = '';
+            saveAppState();
+            renderAccountTab();
+
+            openModalHtml(`
+                <div class="text-center py-3 space-y-4">
+                    <div class="bubble-float w-16 h-16 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-3xl mx-auto">
+                        🎀
+                    </div>
+                    <p class="text-base font-bold text-slate-800">
+                        รับยอดค่ะ รอแอดมินดำเนินการสักครู่
+                    </p>
+                    <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-sm font-bold cursor-pointer">
+                        ตกลง
+                    </button>
+                </div>
+            `);
+        }
+
+        // =========================================================================
+        // CUTE PASTEL PIN UNLOCK MODAL FOR ADMIN PANEL (DEFAULT PIN: 1234)
+        // =========================================================================
+        function openPinModal() {
+            if (adminAuthenticated) {
+                showAdminView();
+                return;
+            }
+
+            openModalHtml(`
+                <div class="relative pt-3 pb-1 px-1">
+                    <div class="text-center space-y-1.5 mb-4">
+                        <div class="bubble-float text-3xl leading-none mb-1 inline-block">🔒</div>
+                        <h3 class="text-lg font-bold text-slate-800">เข้าสู่ระบบหลังบ้าน</h3>
+                        <p class="text-xs text-slate-400">กรุณากรอกรหัส PIN เข้าสู่ระบบ</p>
+                    </div>
+
+                    <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                        <div>
+                            <input
+                                id="adminPinInput"
+                                type="password"
+                                inputmode="numeric"
+                                maxlength="8"
+                                required
+                                placeholder="• • • •"
+                                class="w-full py-3.5 px-4 rounded-2xl bg-white border-2 border-pink-300 focus:border-pink-400 focus:outline-none text-center text-lg tracking-[0.45em] font-bold text-slate-700 placeholder:text-slate-300 placeholder:tracking-[0.35em] shadow-2xs"
+                            >
+                        </div>
+
+                        <p id="adminPinError" class="hidden text-center text-xs font-bold text-rose-600 bg-rose-50 py-1.5 px-3 rounded-xl"></p>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <button
+                                type="button"
+                                onclick="closeModal()"
+                                class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold transition cursor-pointer"
+                            >
+                                ยกเลิก
+                            </button>
+                            <button
+                                type="submit"
+                                class="py-3 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+                            >
+                                ปลดล็อก
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `);
+
+            setTimeout(() => {
+                document.getElementById('adminPinInput')?.focus();
+            }, 30);
+        }
+
+        function verifyAdminPin(event) {
+            if (event) event.preventDefault();
+            const pinVal = (document.getElementById('adminPinInput')?.value || '').trim();
+            const expectedPin = String(appState.adminPin || DEFAULT_PIN);
+            const errEl = document.getElementById('adminPinError');
+
+            if (pinVal !== expectedPin) {
+                if (errEl) {
+                    errEl.textContent = 'รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+                    errEl.classList.remove('hidden');
+                }
+                showToast('รหัส PIN ไม่ถูกต้อง');
+                return;
+            }
+
+            adminAuthenticated = true;
+            activeAdminTab = 'orders';
+            closeModal();
+            showAdminView();
+        }
+
+        function showAdminView() {
+            const storeView = document.getElementById('storefrontView');
+            const adminView = document.getElementById('adminPanelView');
+            const navBar = document.getElementById('bottomNavBar');
+            const musicBubble = document.getElementById('floatingMusicBubble');
+            if (storeView) storeView.classList.add('hidden');
+            if (navBar) navBar.classList.add('hidden');
+            if (musicBubble) musicBubble.classList.add('hidden');
+            if (adminView) adminView.classList.remove('hidden');
+            switchAdminTab(activeAdminTab);
+        }
+
+        function exitAdminPanel() {
+            const storeView = document.getElementById('storefrontView');
+            const adminView = document.getElementById('adminPanelView');
+            const navBar = document.getElementById('bottomNavBar');
+            const musicBubble = document.getElementById('floatingMusicBubble');
+            if (adminView) adminView.classList.add('hidden');
+            if (storeView) storeView.classList.remove('hidden');
+            if (navBar) navBar.classList.remove('hidden');
+            if (musicBubble) musicBubble.classList.remove('hidden');
+            renderStorefront();
+        }
+
+        function switchAdminTab(tabName) {
+            activeAdminTab = tabName;
+            document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-admintab') === tabName;
+                btn.className = isActive
+                    ? 'admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-bold bg-pink-500 text-white shrink-0 cursor-pointer'
+                    : 'admin-tab-btn px-3.5 py-2 rounded-2xl text-xs font-bold bg-pink-50 text-pink-700 hover:bg-pink-100 shrink-0 cursor-pointer';
+            });
+
+            const box = document.getElementById('adminTabContent');
+            if (!box) return;
+
+            if (tabName === 'orders') renderAdminOrders(box);
+            else if (tabName === 'sendcodes') renderAdminSendCodes(box);
+            else if (tabName === 'products') renderAdminProducts(box);
+            else if (tabName === 'topups') renderAdminTopups(box);
+            else if (tabName === 'members') renderAdminMembers(box);
+            else if (tabName === 'design') renderAdminDesign(box);
+        }
+
+        function renderAdminOrders(box) {
+            if (!appState.orders.length) {
+                box.innerHTML = `
+                    <div class="soft-motion-card glass-card rounded-3xl p-8 text-center space-y-2">
+                        <div class="text-3xl">📫</div>
+                        <p class="font-bold text-slate-700 text-sm">ยังไม่มีออเดอร์เข้ามาในขณะนี้</p>
+                    </div>
+                `;
+                return;
+            }
+
+            box.innerHTML = appState.orders.map((ord) => `
+                <div class="soft-motion-card glass-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-sm text-slate-800">${escapeHtml(ord.productName)} — ${escapeHtml(ord.variantLabel)}</p>
+                        <p class="text-xs text-slate-500">ลูกค้า: ${escapeHtml(ord.memberName)} (${escapeHtml(ord.lineId)}) • ${formatBath(ord.price)}</p>
+                        <p class="text-[11px] text-slate-400">${formatDateThai(ord.createdAt)}</p>
+                    </div>
+                    <select onchange="updateOrderStatus('${escapeJsString(ord.id)}', this.value)" class="px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-xs font-bold">
+                        <option value="กำลังจัดส่ง" ${ord.status === 'กำลังจัดส่ง' ? 'selected' : ''}>กำลังจัดส่ง</option>
+                        <option value="ส่งเรียบร้อย" ${ord.status === 'ส่งเรียบร้อย' ? 'selected' : ''}>ส่งเรียบร้อย</option>
+                        <option value="ยกเลิก" ${ord.status === 'ยกเลิก' ? 'selected' : ''}>ยกเลิก</option>
+                    </select>
+                </div>
+            `).join('');
+        }
+
+        function updateOrderStatus(orderId, status) {
+            const ord = appState.orders.find((o) => o.id === orderId);
+            if (!ord) return;
+            ord.status = status;
+            saveAppState();
+            showToast('อัปเดตสถานะออเดอร์แล้ว');
+        }
+
+        // =========================================================================
+        // ADMIN SEND CODES TAB (Separate Email & Password inputs, clean delivery)
+        // =========================================================================
+        function renderAdminSendCodes(box) {
+            const memberOptions = (appState.members || []).map((m) =>
+                `<option value="${escapeAttr(m.id)}">${escapeHtml(m.name)} (${escapeHtml(m.lineId)})</option>`
+            ).join('');
+
+            const sentList = (appState.deliveredCodes || []).map((c) => {
+                const targetMember = (appState.members || []).find((m) => m.id === c.memberId);
+                const emailShow = c.emailText !== undefined ? c.emailText : (c.codeText || '');
+                const passShow = c.passwordText !== undefined ? c.passwordText : '';
+                return `
+                    <div class="p-3 rounded-2xl bg-pink-50/70 border border-pink-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="space-y-0.5">
+                            <p class="font-bold text-slate-800">${escapeHtml(c.itemTitle)} → ${escapeHtml(targetMember ? targetMember.name : c.memberId)}</p>
+                            <p class="text-slate-600 break-all">อีเมล: <strong>${escapeHtml(emailShow || '-')}</strong> • รหัสผ่าน: <strong class="text-pink-700">${escapeHtml(passShow || '-')}</strong></p>
+                            <p class="text-[10px] text-slate-400">${formatDateThai(c.createdAt)}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-pink-100 text-pink-700">
+                            ส่งแล้ว
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            box.innerHTML = `
+                <div class="space-y-4">
+                    <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-3">
+                        <h3 class="font-bold text-sm text-slate-800">ส่งรหัสเข้าบัญชีลูกค้า</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">เลือกบัญชีลูกค้า</label>
+                                <select id="sendCodeMemberId" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                                    ${memberOptions}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อแอป / แพ็กเกจ</label>
+                                <input id="sendCodeItemTitle" type="text" placeholder="เช่น Netflix 4K 1 เดือน" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">อีเมล / ยูสเซอร์</label>
+                                <input id="sendCodeEmailText" type="text" placeholder="กรอกอีเมลหรือยูสเซอร์" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน</label>
+                                <input id="sendCodePasswordText" type="text" placeholder="กรอกรหัสผ่าน" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+                            <input id="sendCodeNote" type="text" placeholder="เช่น PIN จอ 1234 / ห้ามเปลี่ยนรหัสผ่าน" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                        </div>
+                        <button type="button" onclick="sendCodeToMemberAccount()" class="px-4 py-2.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold cursor-pointer">
+                            ส่งรหัสเข้าบัญชี
+                        </button>
+                    </div>
+
+                    <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-2.5">
+                        <h3 class="font-bold text-sm text-slate-800">รายการรหัสที่ส่งไปแล้ว</h3>
+                        ${sentList || `<p class="text-xs text-slate-400 text-center py-3">ยังไม่มีการส่งรหัสให้ลูกค้า</p>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        function sendCodeToMemberAccount() {
+            const memberId = (document.getElementById('sendCodeMemberId')?.value || '').trim();
+            const itemTitle = (document.getElementById('sendCodeItemTitle')?.value || 'บัญชีสินค้าพรีเมียม').trim();
+            const emailText = (document.getElementById('sendCodeEmailText')?.value || '').trim();
+            const passwordText = (document.getElementById('sendCodePasswordText')?.value || '').trim();
+            const note = (document.getElementById('sendCodeNote')?.value || '').trim();
+
+            if (!memberId) {
+                showToast('กรุณาเลือกบัญชีลูกค้า');
+                return;
+            }
+            if (!emailText && !passwordText) {
+                showToast('กรุณากรอกอีเมลหรือรหัสผ่านที่ต้องการส่ง');
+                return;
+            }
+
+            appState.deliveredCodes.unshift({
+                id: 'code-' + Date.now(),
+                memberId,
+                itemTitle: itemTitle || 'บัญชีสินค้าพรีเมียม',
+                emailText,
+                passwordText,
+                note,
+                createdAt: new Date().toISOString()
+            });
+
+            saveAppState();
+            renderCodesTab();
+            switchAdminTab('sendcodes');
+            showToast('ส่งรหัสเข้าบัญชีลูกค้าแล้ว');
+        }
+
+        function renderAdminProducts(box) {
+            const productsHtml = appState.products.map((prod) => {
+                const variantsHtml = (prod.variants || []).map((v) => `
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 p-2.5 rounded-2xl bg-pink-50/70 border border-pink-100 items-center text-xs">
+                        <input type="text" value="${escapeAttr(v.label)}" onchange="updateVariantField('${escapeJsString(prod.id)}', '${escapeJsString(v.id)}', 'label', this.value)" placeholder="แพ็กเกจ" class="px-2.5 py-1.5 rounded-xl bg-white border border-pink-200">
+                        <div>
+                            <span class="text-[10px] text-slate-500 block">ราคาปกติ</span>
+                            <input type="number" min="0" value="${Number(v.normalPrice) || 0}" onchange="updateVariantField('${escapeJsString(prod.id)}', '${escapeJsString(v.id)}', 'normalPrice', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-pink-200">
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-pink-600 block">ราคาตัวแทน</span>
+                            <input type="number" min="0" value="${Number(v.agentPrice) || 0}" onchange="updateVariantField('${escapeJsString(prod.id)}', '${escapeJsString(v.id)}', 'agentPrice', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-pink-200">
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block">สต็อก</span>
+                            <input type="number" min="0" value="${Number(v.stock) || 0}" onchange="updateVariantField('${escapeJsString(prod.id)}', '${escapeJsString(v.id)}', 'stock', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-pink-200">
+                        </div>
+                        <button type="button" onclick="deleteProductVariant('${escapeJsString(prod.id)}', '${escapeJsString(v.id)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold cursor-pointer">
+                            ลบแพ็กเกจ
+                        </button>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl">${escapeHtml(prod.icon || '🛍️')}</span>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-800">${escapeHtml(prod.name)}</h4>
+                                    <p class="text-[11px] text-slate-500">หมวด: ${escapeHtml(prod.category)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="addProductVariant('${escapeJsString(prod.id)}')" class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold cursor-pointer">
+                                    + แพ็กเกจ
+                                </button>
+                                <button type="button" onclick="deleteProductItem('${escapeJsString(prod.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer">
+                                    ลบสินค้า
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-2">${variantsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            box.innerHTML = `
+                <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-3">
+                    <h3 class="font-bold text-sm text-slate-800">เพิ่มสินค้าใหม่</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                        <input id="newProdName" type="text" placeholder="ชื่อสินค้า เช่น Netflix 4K" class="px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                        <input id="newProdIcon" type="text" placeholder="ไอคอน เช่น 🎬" class="px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                        <input id="newProdCat" type="text" placeholder="หมวดหมู่" value="${escapeAttr(activeCategory === 'ทั้งหมด' ? 'สตรีมมิ่ง' : activeCategory)}" class="px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                        <button type="button" onclick="createNewProduct()" class="px-4 py-2 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold cursor-pointer">
+                            เพิ่มสินค้า
+                        </button>
+                    </div>
+                </div>
+                <div class="space-y-3">${productsHtml}</div>
+            `;
+        }
+
+        function createNewProduct() {
+            const name = (document.getElementById('newProdName')?.value || '').trim();
+            const icon = (document.getElementById('newProdIcon')?.value || '🛍️').trim() || '🛍️';
+            const category = (document.getElementById('newProdCat')?.value || 'สตรีมมิ่ง').trim() || 'สตรีมมิ่ง';
+            if (!name) {
+                showToast('กรุณากรอกชื่อสินค้า');
+                return;
+            }
+            if (!appState.categories.includes(category)) {
+                appState.categories.push(category);
+            }
+            appState.products.push({
+                id: 'prod-' + Date.now(),
+                name,
+                category,
+                icon,
+                badgeText: 'ใหม่ ✨',
+                badgeClass: 'bg-pink-100 text-pink-700',
+                desc: 'แพ็กเกจพรีเมียมคุณภาพดี...',
+                variants: [
+                    { id: 'var-' + Date.now(), label: '1 เดือน', normalPrice: 59, agentPrice: 39, stock: 15 }
+                ]
+            });
+            saveAppState();
+            switchAdminTab('products');
+            showToast('เพิ่มสินค้าเรียบร้อย');
+        }
+
+        function updateVariantField(productId, variantId, field, value) {
+            const prod = appState.products.find((p) => p.id === productId);
+            if (!prod) return;
+            const variant = (prod.variants || []).find((v) => v.id === variantId);
+            if (!variant) return;
+
+            if (field === 'label') {
+                variant.label = String(value);
+            } else {
+                variant[field] = Math.max(0, Number(value) || 0);
+            }
+            saveAppState();
+        }
+
+        function addProductVariant(productId) {
+            const prod = appState.products.find((p) => p.id === productId);
+            if (!prod) return;
+            prod.variants.push({
+                id: 'var-' + Date.now(),
+                label: 'แพ็กเกจใหม่',
+                normalPrice: 49,
+                agentPrice: 29,
+                stock: 10
+            });
+            saveAppState();
+            switchAdminTab('products');
+        }
+
+        function deleteProductVariant(productId, variantId) {
+            const prod = appState.products.find((p) => p.id === productId);
+            if (!prod) return;
+            prod.variants = (prod.variants || []).filter((v) => v.id !== variantId);
+            saveAppState();
+            switchAdminTab('products');
+        }
+
+        function deleteProductItem(productId) {
+            appState.products = appState.products.filter((p) => p.id !== productId);
+            saveAppState();
+            switchAdminTab('products');
+        }
+
+        function renderAdminTopups(box) {
+            if (!appState.topups.length) {
+                box.innerHTML = `
+                    <div class="soft-motion-card glass-card rounded-3xl p-8 text-center text-xs sm:text-sm text-slate-500">
+                        ยังไม่มีรายการแจ้งเติมเงินจากลูกค้า
+                    </div>
+                `;
+                return;
+            }
+
+            box.innerHTML = appState.topups.map((top) => `
+                <div class="soft-motion-card glass-card rounded-3xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        ${top.slipDataUrl ? `<img src="${top.slipDataUrl}" alt="สลิป" class="w-16 h-20 object-cover rounded-2xl border border-pink-200 bg-white">` : ''}
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">${escapeHtml(top.memberName)} (${escapeHtml(top.lineId)})</p>
+                            <p class="text-xs text-slate-500">สถานะ: <strong>${escapeHtml(top.status)}</strong> • ${formatDateThai(top.createdAt)}</p>
+                            ${Number(top.claimedAmount) > 0 && top.status !== 'อนุมัติแล้ว' ? `<p class="text-xs text-pink-600 font-semibold mt-0.5">ยอดที่ลูกค้ากรอก: ${formatBath(top.claimedAmount)}</p>` : ''}
+                            ${top.status === 'อนุมัติแล้ว' ? `<p class="text-xs font-bold text-pink-600 mt-0.5">ยอดที่เติม: ${formatBath(top.amount)}</p>` : ''}
+                        </div>
+                    </div>
+
+                    ${top.status !== 'อนุมัติแล้ว' ? `
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <input id="topupAmt-${escapeAttr(top.id)}" type="number" min="1" value="${Number(top.claimedAmount) > 0 ? Number(top.claimedAmount) : ''}" placeholder="ระบุยอดเงิน (บาท)" class="w-32 px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            <button type="button" onclick="approveTopupRequest('${escapeJsString(top.id)}')" class="px-4 py-2 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold cursor-pointer">
+                                เพิ่มเงินให้ลูกค้า
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function approveTopupRequest(topupId) {
+            const top = appState.topups.find((t) => t.id === topupId);
+            if (!top) return;
+
+            const amtInput = document.getElementById('topupAmt-' + topupId);
+            const amount = Math.max(0, Number(amtInput?.value) || 0);
+            if (amount <= 0) {
+                showToast('กรุณาระบุจำนวนเงินที่ลูกค้าโอน');
+                return;
+            }
+
+            const member = appState.members.find((m) => m.id === top.memberId);
+            if (!member) {
+                showToast('ไม่พบบัญชีสมาชิก');
+                return;
+            }
+
+            member.balance = (Number(member.balance) || 0) + amount;
+            top.amount = amount;
+            top.status = 'อนุมัติแล้ว';
+            saveAppState();
+            switchAdminTab('topups');
+            showToast(`เพิ่มเงิน ${formatBath(amount)} ให้ ${member.name} แล้ว`);
+        }
+
+        function renderAdminMembers(box) {
+            box.innerHTML = `
+                <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-sm text-slate-800">บัญชีสมาชิกทั้งหมด (${appState.members.length} บัญชี)</h3>
+                        <div class="flex items-center gap-2">
+                            <input id="adminAgentCodesInput" type="text" value="${escapeAttr((appState.shop.agentCodes || []).join(', '))}" placeholder="รหัสตัวแทน คั่นด้วยจุลภาค" class="px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-xs">
+                            <button type="button" onclick="saveAgentCodes()" class="px-3 py-1.5 rounded-xl bg-pink-500 text-white text-xs font-bold cursor-pointer">
+                                บันทึกรหัสตัวแทน
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        ${appState.members.map((m) => `
+                            <div class="p-3 rounded-2xl bg-pink-50/70 border border-pink-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div>
+                                    <p class="font-bold text-slate-800">${escapeHtml(m.name)} <span class="text-slate-500 font-normal">(${escapeHtml(m.lineId)})</span></p>
+                                    <p class="text-[11px] text-slate-500">รหัส: ${escapeHtml(m.password)} ${m.agentCode ? `• รหัสตัวแทน: ${escapeHtml(m.agentCode)}` : ''}</p>
+                                </div>
+                                <div class="flex items-center gap-3 font-bold">
+                                    <span class="text-pink-600">${formatBath(m.balance)}</span>
+                                    <span class="text-rose-600">${Number(m.points) || 0} แต้ม</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveAgentCodes() {
+            const raw = document.getElementById('adminAgentCodesInput')?.value || '';
+            appState.shop.agentCodes = raw.split(',').map((s) => s.trim()).filter(Boolean);
+            saveAppState();
+            showToast('บันทึกรหัสตัวแทนแล้ว');
+        }
+
+        function renderAdminDesign(box) {
+            const hasQr = Boolean(appState.shop.paymentQrDataUrl);
+            box.innerHTML = `
+                <div class="space-y-4">
+                    <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-3">
+                        <h3 class="font-bold text-sm text-slate-800">รูปโปรไฟล์ & ปกหลังร้าน</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อร้าน</label>
+                                <input id="designShopName" type="text" value="${escapeAttr(appState.shop.name || '')}" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ข้อความสถานะ</label>
+                                <input id="designShopStatus" type="text" value="${escapeAttr(appState.shop.statusText || 'พร้อมให้บริการ 24 ชม.')}" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">คำอธิบายร้าน</label>
+                                <input id="designShopBio" type="text" value="${escapeAttr(appState.shop.bio || '')}" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">แต้มต่อออเดอร์</label>
+                                <input id="designPointsPerOrder" type="number" min="0" value="${Number(appState.shop.pointsPerOrder) || 0}" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ธนาคาร / พร้อมเพย์</label>
+                                <input id="designPaymentProvider" type="text" value="${escapeAttr(appState.shop.paymentProvider || 'ธนาคารกสิกรไทย / PromptPay')}" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">เลขบัญชี / พร้อมเพย์</label>
+                                <input id="designPaymentAccountNo" type="text" value="${escapeAttr(appState.shop.paymentAccountNo || '098-7-65432-1')}" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อบัญชีรับโอน</label>
+                                <input id="designPaymentAccountName" type="text" value="${escapeAttr(appState.shop.paymentAccountName || 'นางสาว แม่ค้า พรีเมียม')}" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                            </div>
+                        </div>
+
+                        <!-- QR Code Upload for Bank / PromptPay -->
+                        <div class="p-3.5 rounded-2xl bg-pink-50/70 border border-pink-100 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="text-xs font-bold text-slate-700">คิวอาร์โค้ดบัญชีรับโอน (QR Code)</label>
+                                <div class="flex items-center gap-2">
+                                    <input id="designQrFileInput" type="file" accept="image/*" class="hidden" onchange="handleQrCodeUpload(event)">
+                                    <button type="button" onclick="document.getElementById('designQrFileInput').click()" class="px-3 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold cursor-pointer">
+                                        อัปโหลดคิวอาร์โค้ดบัญชี
+                                    </button>
+                                    ${hasQr ? `
+                                        <button type="button" onclick="removePaymentQrCode()" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer">
+                                            ลบรูป QR
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <div id="designQrPreviewBox" class="${hasQr ? '' : 'hidden'} pt-1">
+                                <img id="designQrPreviewImg" src="${escapeAttr(appState.shop.paymentQrDataUrl || '')}" alt="ตัวอย่างคิวอาร์โค้ดบัญชี" class="w-32 h-32 object-contain rounded-2xl bg-white border border-pink-200 p-1.5">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <input id="designAvatarFile" type="file" accept="image/*" class="hidden" onchange="handleShopImageUpload(event, 'avatarDataUrl')">
+                                <button type="button" onclick="document.getElementById('designAvatarFile').click()" class="w-full py-2.5 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold cursor-pointer">
+                                    📸 อัปโหลดรูปโปรไฟล์
+                                </button>
+                            </div>
+                            <div>
+                                <input id="designCoverFile" type="file" accept="image/*" class="hidden" onchange="handleShopImageUpload(event, 'coverDataUrl')">
+                                <button type="button" onclick="document.getElementById('designCoverFile').click()" class="w-full py-2.5 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold cursor-pointer">
+                                    📸 อัปโหลดรูปปกหลัง
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" onclick="saveShopProfileSettings()" class="px-4 py-2 rounded-2xl bg-pink-500 text-white text-xs font-bold cursor-pointer">
+                            บันทึกข้อมูลร้าน
+                        </button>
+                    </div>
+
+                    <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-3">
+                        <h3 class="font-bold text-sm text-slate-800">ตั้งค่าเพลงพื้นหลัง</h3>
+                        <div class="flex flex-wrap items-center gap-4 text-xs">
+                            <label class="inline-flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+                                <input id="musicEnabledCheck" type="checkbox" ${appState.music.enabled ? 'checked' : ''} class="accent-pink-500">
+                                เปิดใช้งานเพลงพื้นหลัง
+                            </label>
+                            <label class="inline-flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+                                <input id="musicLoopCheck" type="checkbox" ${appState.music.loop ? 'checked' : ''} class="accent-pink-500">
+                                เล่นวนซ้ำ
+                            </label>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ลิงก์เพลง (.mp3)</label>
+                            <input id="musicUrlInput" type="text" value="${escapeAttr(appState.music.url || '')}" class="w-full px-3 py-2 rounded-2xl bg-white border border-pink-200 text-xs">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <input id="musicFileInput" type="file" accept="audio/*" class="hidden" onchange="handleMusicFileUpload(event)">
+                            <button type="button" onclick="document.getElementById('musicFileInput').click()" class="px-3.5 py-2 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold cursor-pointer">
+                                อัปโหลดไฟล์เพลง
+                            </button>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span>ระดับเสียง:</span>
+                                <input id="musicVolumeRange" type="range" min="0" max="100" value="${Math.round((Number(appState.music.volume ?? 0.35)) * 100)}" class="accent-pink-500">
+                            </div>
+                        </div>
+                        <button type="button" onclick="saveMusicSettings()" class="px-4 py-2 rounded-2xl bg-pink-500 text-white text-xs font-bold cursor-pointer">
+                            บันทึกการตั้งค่าเพลง
+                        </button>
+                    </div>
+
+                    <!-- Editable Contact Channels Section ("แก้ไขช่องทางการติดต่อ") -->
+                    <div class="soft-motion-card glass-card rounded-3xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-800">แก้ไขช่องทางการติดต่อ</h3>
+                                <p class="text-[11px] text-slate-500">ปรับชื่อปุ่ม ไอดี/ข้อความ และลิงก์ติดต่อของร้านได้ทันที</p>
+                            </div>
+                            <button type="button" onclick="addContactChannel()" class="px-3.5 py-1.5 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-bold cursor-pointer">
+                                + เพิ่มช่องทางติดต่อ
+                            </button>
+                        </div>
+
+                        <div id="adminContactsEditorList" class="space-y-2.5">
+                            ${(appState.contacts || []).map((c, idx) => `
+                                <div class="p-3 rounded-2xl bg-pink-50/80 border border-pink-200 space-y-2">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ชื่อช่องทาง</label>
+                                            <input
+                                                id="contactLabel-${idx}"
+                                                type="text"
+                                                value="${escapeAttr(c.label || '')}"
+                                                placeholder="เช่น LINE, IG, TikTok"
+                                                class="w-full px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-xs font-semibold"
+                                            >
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ไอดี / ข้อความแสดง (ถ้ามี)</label>
+                                            <input
+                                                id="contactHandle-${idx}"
+                                                type="text"
+                                                value="${escapeAttr(c.handle || '')}"
+                                                placeholder="เช่น @pepper.store"
+                                                class="w-full px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-xs"
+                                            >
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ลิงก์ติดต่อ (URL)</label>
+                                            <input
+                                                id="contactUrl-${idx}"
+                                                type="text"
+                                                value="${escapeAttr(c.url || '')}"
+                                                placeholder="https://line.me/ti/p/..."
+                                                class="w-full px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-xs"
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                                        <select
+                                            id="contactTheme-${idx}"
+                                            class="px-2.5 py-1 rounded-xl bg-white border border-pink-200 text-[11px] font-semibold text-slate-700"
+                                        >
+                                            <option value="bg-emerald-500 text-white" ${(c.bgClass || '').includes('emerald') ? 'selected' : ''}>สีเขียว (LINE)</option>
+                                            <option value="bg-pink-500 text-white" ${(c.bgClass || '').includes('pink') ? 'selected' : ''}>สีชมพู (IG)</option>
+                                            <option value="bg-rose-500 text-white" ${(c.bgClass || '').includes('rose') ? 'selected' : ''}>สีชมพูเข้ม</option>
+                                            <option value="bg-sky-500 text-white" ${(c.bgClass || '').includes('sky') ? 'selected' : ''}>สีฟ้าพาสเทล</option>
+                                            <option value="bg-slate-800 text-white" ${(c.bgClass || '').includes('slate-800') ? 'selected' : ''}>สีเข้ม (TikTok)</option>
+                                        </select>
+                                        <button
+                                            type="button"
+                                            onclick="deleteContactChannel(${idx})"
+                                            class="px-3 py-1 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold cursor-pointer"
+                                        >
+                                            ลบช่องทางนี้
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <button type="button" onclick="saveContactChannels()" class="px-4 py-2 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold cursor-pointer">
+                            บันทึกช่องทางการติดต่อ
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function collectContactInputsFromForm() {
+            const currentList = Array.isArray(appState.contacts) ? appState.contacts : [];
+            return currentList.map((orig, idx) => {
+                const labelVal = (document.getElementById(`contactLabel-${idx}`)?.value ?? orig.label ?? '').trim();
+                const handleVal = (document.getElementById(`contactHandle-${idx}`)?.value ?? orig.handle ?? '').trim();
+                const urlVal = (document.getElementById(`contactUrl-${idx}`)?.value ?? orig.url ?? '#').trim();
+                const bgClassVal = (document.getElementById(`contactTheme-${idx}`)?.value ?? orig.bgClass ?? 'bg-pink-500 text-white').trim();
+
+                let iconClass = orig.icon || 'fa-solid fa-link';
+                const lower = labelVal.toLowerCase();
+                if (lower.includes('line')) iconClass = 'fa-brands fa-line';
+                else if (lower.includes('ig') || lower.includes('instagram')) iconClass = 'fa-brands fa-instagram';
+                else if (lower.includes('tiktok')) iconClass = 'fa-brands fa-tiktok';
+                else if (lower.includes('facebook') || lower.includes('fb')) iconClass = 'fa-brands fa-facebook';
+
+                return {
+                    id: orig.id || ('c-' + Date.now() + '-' + idx),
+                    label: labelVal || 'ติดต่อ',
+                    handle: handleVal,
+                    icon: iconClass,
+                    url: urlVal || '#',
+                    bgClass: bgClassVal
+                };
+            });
+        }
+
+        function addContactChannel() {
+            appState.contacts = collectContactInputsFromForm();
+            appState.contacts.push({
+                id: 'c-' + Date.now(),
+                label: 'TikTok',
+                handle: '',
+                icon: 'fa-brands fa-tiktok',
+                url: 'https://tiktok.com',
+                bgClass: 'bg-slate-800 text-white'
+            });
+            saveAppState();
+            switchAdminTab('design');
+            showToast('เพิ่มช่องทางการติดต่อแล้ว');
+        }
+
+        function deleteContactChannel(index) {
+            const updated = collectContactInputsFromForm();
+            updated.splice(index, 1);
+            appState.contacts = updated;
+            saveAppState();
+            switchAdminTab('design');
+            showToast('ลบช่องทางการติดต่อแล้ว');
+        }
+
+        function saveContactChannels() {
+            appState.contacts = collectContactInputsFromForm();
+            saveAppState();
+            renderStorefront();
+            showToast('บันทึกช่องทางการติดต่อเรียบร้อย');
+        }
+
+        function handleQrCodeUpload(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                appState.shop.paymentQrDataUrl = String(reader.result || '');
+                saveAppState();
+                switchAdminTab('design');
+                showToast('อัปโหลดคิวอาร์โค้ดบัญชีเรียบร้อย');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removePaymentQrCode() {
+            appState.shop.paymentQrDataUrl = '';
+            saveAppState();
+            switchAdminTab('design');
+            showToast('ลบรูปคิวอาร์โค้ดบัญชีแล้ว');
+        }
+
+        function handleShopImageUpload(event, fieldKey) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                appState.shop[fieldKey] = String(reader.result || '');
+                saveAppState();
+                renderStorefront();
+                showToast('อัปเดตรูปภาพร้านเรียบร้อย');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveShopProfileSettings() {
+            appState.shop.name = (document.getElementById('designShopName')?.value || 'Pepper Store 🎀').trim() || 'Pepper Store 🎀';
+            appState.shop.statusText = (document.getElementById('designShopStatus')?.value || 'พร้อมให้บริการ 24 ชม.').trim();
+            appState.shop.bio = (document.getElementById('designShopBio')?.value || '').trim();
+            appState.shop.pointsPerOrder = Math.max(0, Number(document.getElementById('designPointsPerOrder')?.value) || 0);
+            appState.shop.paymentProvider = (document.getElementById('designPaymentProvider')?.value || 'ธนาคารกสิกรไทย / PromptPay').trim();
+            appState.shop.paymentAccountNo = (document.getElementById('designPaymentAccountNo')?.value || '098-7-65432-1').trim();
+            appState.shop.paymentAccountName = (document.getElementById('designPaymentAccountName')?.value || 'นางสาว แม่ค้า พรีเมียม').trim();
+            saveAppState();
+            renderStorefront();
+            showToast('บันทึกข้อมูลร้านเรียบร้อย');
+        }
+
+        function handleMusicFileUpload(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                appState.music.dataUrl = String(reader.result || '');
+                saveAppState();
+                syncAudioPlayer(true);
+                showToast('อัปโหลดไฟล์เพลงเรียบร้อย');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveMusicSettings() {
+            appState.music.enabled = Boolean(document.getElementById('musicEnabledCheck')?.checked);
+            appState.music.loop = Boolean(document.getElementById('musicLoopCheck')?.checked);
+            appState.music.url = (document.getElementById('musicUrlInput')?.value || '').trim();
+            const volPct = Number(document.getElementById('musicVolumeRange')?.value ?? 35);
+            appState.music.volume = Math.min(1, Math.max(0, volPct / 100));
+            saveAppState();
+            syncAudioPlayer(true);
+            showToast('บันทึกการตั้งค่าเพลงแล้ว');
+        }
+
+        // =========================================================================
+        // SAFE ESCAPE HELPERS
+        // =========================================================================
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeAttr(str) {
+            return escapeHtml(str);
+        }
+
+        function escapeJsString(str) {
+            return String(str ?? '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '\\"')
+                .replace(/\n/g, '\\n');
+        }
+
+        // =========================================================================
+        // INITIALIZATION & AUTO-PLAY MUSIC ON PAGE ENTRY
+        // =========================================================================
+        function bootStorefront() {
+            try {
+                initAmbientBubbles();
+                renderStorefront();
+                switchMainTab(activeMainTab);
+                syncAudioPlayer(true);
+            } catch (e) {}
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootStorefront);
+        } else {
+            bootStorefront();
+        }
+
+        window.addEventListener('load', () => {
+            syncAudioPlayer(true);
+        });
+
+        // Play cute soft sound when typing in any input or textarea
+        document.addEventListener('input', (e) => {
+            const tag = e?.target?.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA') {
+                playCuteTypingSound();
+            }
+        }, true);
+
+        // Spawn pastel sparkle & ripple burst at tap/click spot (especially when viewing items/buttons)
+        document.addEventListener('pointerdown', (e) => {
+            if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+                playTapSound();
+                spawnTapEffect(e.clientX, e.clientY, e.target);
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchstart', (e) => {
+            const touch = e && e.touches && e.touches[0];
+            if (touch && typeof touch.clientX === 'number' && typeof touch.clientY === 'number') {
+                playTapSound();
+                spawnTapEffect(touch.clientX, touch.clientY, e.target);
+            }
+        }, { passive: true });
+
+        const triggerAutoPlayOnEntry = () => {
+            if (appState.music && appState.music.enabled) {
+                if (synthCtx && synthCtx.state === 'suspended') {
+                    synthCtx.resume().catch(() => {});
+                }
+                syncAudioPlayer(true);
+            }
+        };
+
+        document.addEventListener('pointerdown', triggerAutoPlayOnEntry, { passive: true });
+        document.addEventListener('touchstart', triggerAutoPlayOnEntry, { passive: true });
+        document.addEventListener('click', triggerAutoPlayOnEntry, { passive: true });
+        document.addEventListener('mousemove', triggerAutoPlayOnEntry, { once: true, passive: true });
+        document.addEventListener('keydown', triggerAutoPlayOnEntry, { passive: true });
+    </script>
+</body>
+</html>
